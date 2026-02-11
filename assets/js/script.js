@@ -95,18 +95,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     
-    // ========================================
-    // MENU MOBILE (caso queira adicionar)
-    // ========================================
-    // Esta função está preparada para quando você
-    // quiser adicionar um menu hambúrguer mobile
-    
-    const createMobileMenu = () => {
-        // Código para menu mobile aqui
-        // Por enquanto, o menu funciona normalmente em mobile
-    };
-    
-    
     console.log('✅ SuaWebPage carregado com sucesso!');
 });
 

@@ -4,23 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modelos - SuaWebPage</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
+    <link rel="stylesheet" href="assets/css/style.css"></head>
 <body>
     <!-- HEADER / NAVEGAÇÃO -->
     <header class="header">
         <div class="container">
             <div class="header-content">
                 <div class="logo">SuaWebPage</div>
-                <nav class="nav">
+                
+                <!-- Menu Desktop -->
+                <nav class="nav nav-desktop">
                     <a href="index.html">Início</a>
                     <a href="modelos.html">Modelos</a>
                     <a href="index.html#como-funciona">Como Funciona</a>
                     <a href="https://wa.me/5511999999999" class="btn-secondary" target="_blank">WhatsApp</a>
                 </nav>
+                
+                <!-- Botão Hambúrguer (Mobile) -->
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
     </header>
+    
+    <!-- Menu Lateral Mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">SuaWebPage</div>
+            <button class="sidebar-close" id="sidebar-close" aria-label="Fechar Menu">
+                <span>×</span>
+            </button>
+        </div>
+        <div class="sidebar-menu">
+            <a href="index.html" class="sidebar-link">Início</a>
+            <a href="modelos.html" class="sidebar-link">Modelos</a>
+            <a href="index.html#como-funciona" class="sidebar-link">Como Funciona</a>
+            <a href="https://wa.me/5511999999999" class="sidebar-link sidebar-link-whatsapp" target="_blank">
+                💬 WhatsApp
+            </a>
+        </div>
+    </nav>
 
     <!-- HERO INTERNO -->
     <section class="hero-interno">
@@ -155,5 +182,6 @@
     </footer>
 
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/menu.js"></script>
 </body>
 </html>

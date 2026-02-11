@@ -116,6 +116,7 @@ a {
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--accent-primary);
+    z-index: 1001;
 }
 
 .nav {
@@ -132,6 +133,158 @@ a {
 
 .nav a:hover {
     color: var(--text-primary);
+}
+
+/* Botão Hambúrguer */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+    position: relative;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-primary);
+    border-radius: 2px;
+    transition: all var(--transition-base);
+}
+
+.hamburger:hover span {
+    background-color: var(--accent-primary);
+}
+
+/* Animação do hambúrguer quando ativo */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* ============================================
+   SIDEBAR (MENU LATERAL MOBILE)
+   ============================================ */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--bg-secondary);
+    border-left: 1px solid var(--border-color);
+    z-index: 1002;
+    transition: right var(--transition-base);
+    overflow-y: auto;
+}
+
+.sidebar.active {
+    right: 0;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+}
+
+.sidebar-close {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    line-height: 1;
+}
+
+.sidebar-close:hover {
+    color: var(--accent-primary);
+    transform: rotate(90deg);
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-lg) 0;
+}
+
+.sidebar-link {
+    padding: var(--spacing-md) var(--spacing-lg);
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 1.125rem;
+    transition: all var(--transition-fast);
+    border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-card);
+    border-left-color: var(--accent-primary);
+}
+
+.sidebar-link-whatsapp {
+    margin-top: var(--spacing-md);
+    background-color: #25D366;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    margin-left: var(--spacing-lg);
+    margin-right: var(--spacing-lg);
+    text-align: center;
+    border-left: none;
+}
+
+.sidebar-link-whatsapp:hover {
+    background-color: #20BA5A;
+    transform: translateX(0);
+}
+
+/* Overlay escuro */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-base);
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
 }
 
 
@@ -801,15 +954,17 @@ a {
    ============================================ */
 
 @media (max-width: 768px) {
-    /* Header */
-    .header-content {
-        flex-direction: column;
-        gap: var(--spacing-md);
+    /* Header - mostrar hambúrguer, esconder menu desktop */
+    .nav-desktop {
+        display: none;
     }
     
-    .nav {
-        flex-direction: column;
-        gap: var(--spacing-sm);
+    .hamburger {
+        display: flex;
+    }
+    
+    .header-content {
+        padding: var(--spacing-sm) 0;
     }
     
     /* Hero */
@@ -872,5 +1027,10 @@ a {
     
     .cta-content h2 {
         font-size: 1.75rem;
+    }
+    
+    .sidebar {
+        width: 100%;
+        right: -100%;
     }
 }
