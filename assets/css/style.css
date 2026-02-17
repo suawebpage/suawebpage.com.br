@@ -18,9 +18,9 @@
     --text-muted: #64748b;        /* Texto esmaecido */
     
     /* Cores de Destaque (Accent) */
-    --accent-primary: #22c55e;    /* Verde principal */
-    --accent-secondary: #16a34a;  /* Verde escuro (hover) */
-    --accent-light: #86efac;      /* Verde claro */
+    --accent-primary: #9646ff;    /* Verde principal */
+    --accent-secondary: #5f14c2;  /* Verde escuro (hover) */
+    --accent-light: #c586ef;      /* Verde claro */
     
     /* Cores de Borda */
     --border-color: #1e293b;      /* Bordas sutis */
