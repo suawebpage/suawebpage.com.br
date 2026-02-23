@@ -2,171 +2,399 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SuaWebPage - Sites Profissionais Prontos para Seu Negócio</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuaWebPage - Sites Profissionais para Seu Negócio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Estilos — ordem importa: variables primeiro, mobile por último -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/mobile.css">
 </head>
 <body>
-    <!-- HEADER / NAVEGAÇÃO -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">SuaWebPage</div>
-                
-                <!-- Menu Desktop -->
-                <nav class="nav nav-desktop">
-                    <a href="index.html">Início</a>
-                    <a href="modelos.html">Modelos</a>
-                    <a href="#como-funciona">Como Funciona</a>
-                    <a class="whatsapp btn-secondary" data-numero="87988096393" data-mensagem="" target="_blank">WhatsApp</a>
-                </nav>
-                
-                <!-- Botão Hambúrguer (Mobile) -->
-                <button class="hamburger" id="hamburger" aria-label="Menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </header>
-    
-    <!-- Menu Lateral Mobile -->
-    <div class="sidebar-overlay" id="sidebar-overlay"></div>
-    <nav class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <div class="sidebar-logo">SuaWebPage</div>
-            <button class="sidebar-close" id="sidebar-close" aria-label="Fechar Menu">
-                <span>×</span>
-            </button>
-        </div>
-        <div class="sidebar-menu">
-            <a href="index.html" class="sidebar-link">Início</a>
-            <a href="modelos.html" class="sidebar-link">Modelos</a>
-            <a href="#como-funciona" class="sidebar-link">Como Funciona</a>
-            <a class="whatsapp sidebar-link sidebar-link-whatsapp" data-numero="87988096393" data-mensagem="" target="_blank">💬 WhatsApp</a>
-        </div>
+
+  <!-- ══ HEADER ══════════════════════════════════════════════ -->
+  <header class="header" id="header">
+    <a class="header-logo" href="#">SuaWebPage</a>
+
+    <!-- Nav desktop -->
+    <nav class="header-nav">
+      <a href="#">Início</a>
+      <a href="modelos.html">Modelos</a>
+      <a href="#como-funciona">Como Funciona</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://wa.me/5587988096393" class="btn-nav" target="_blank">WhatsApp</a>
     </nav>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="hero-title">
-                    Seu Site Profissional<br>
-                    <span class="highlight">Pronto em Minutos</span>
-                </h1>
-                <p class="hero-subtitle">
-                    Modelos prontos e personalizáveis para pequenos negócios.<br>
-                    Rápido, bonito e sem complicação.
-                </p>
-                <div class="hero-buttons">
-                    <a href="modelos.html" class="btn-primary">Ver Modelos</a>
-                    <a href="#como-funciona" class="btn-outline">Como Funciona</a>
-                </div>
-            </div>
+    <!-- Botão hambúrguer (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Overlay escuro -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar mobile -->
+  <nav class="sidebar" id="sidebar" aria-label="Menu mobile">
+    <div class="sidebar-header">
+      <button class="sidebar-close" id="sidebarClose" aria-label="Fechar menu">×</button>
+    </div>
+    <div class="sidebar-menu">
+      <a href="#"              class="sidebar-link">Início</a>
+      <a href="modelos.html"   class="sidebar-link">Modelos</a>
+      <a href="#como-funciona" class="sidebar-link">Como Funciona</a>
+      <a href="#faq"           class="sidebar-link">FAQ</a>
+      <a href="https://wa.me/5587988096393?text=Ol%C3%A1!%20Tenho%20interesse%20em%20um%20site%20profissional."
+         class="sidebar-link sidebar-link-whatsapp" target="_blank">
+        💬 WhatsApp
+      </a>
+    </div>
+  </nav>
+
+  <!-- ══ HERO (sticky / parallax) ═══════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="grid-bg" id="grid"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <div class="hero-inner" id="heroInner">
+      <div class="hero-layout">
+
+        <!-- Texto -->
+        <div class="hero-text">
+          <div class="badge">✦ Sites Profissionais</div>
+          <h1>Seu negócio<br>na <span class="grad">web agora</span></h1>
+          <p class="sub">Modelos prontos e personalizáveis para pequenos negócios. Rápido, bonito e sem complicação.</p>
+          <div class="hero-cta">
+            <a href="modelos.html" class="btn btn-p">Ver Modelos</a>
+            <a href="#como-funciona" class="btn btn-o">Como Funciona</a>
+          </div>
         </div>
+
+        <!-- Notebook animado -->
+        <div class="notebook-scene" id="notebookScene">
+          <div class="notebook-wrapper" id="notebookWrapper">
+
+            <!-- Tela -->
+            <div class="tela-container">
+              <div class="tela-tampa">
+                <div class="tela-camera"></div>
+                <div class="tela-screen">
+                  <div class="tela-screen-content">
+                    <div class="tela-screen-logo">SuaWebPage</div>
+                    <div class="tela-screen-bar"></div>
+                    <div class="tela-screen-lines">
+                      <div class="tela-screen-line" style="width:70px"></div>
+                      <div class="tela-screen-line" style="width:50px"></div>
+                      <div class="tela-screen-line" style="width:60px"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Base / teclado -->
+            <div class="trapezio-container">
+              <div class="trapezio">
+                <div class="trapezio-teclado"></div>
+                <svg
+                  class="teclado-grid"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  style="clip-path: polygon(20% 0%, 80% 0%, 95% 100%, 5% 100%)"
+                >
+                  <polygon points="20,0 80,0 95,100 5,100" fill="var(--nb-cor-teclado-grid)"/>
+                  <g stroke="var(--nb-cor-grid-linha)" stroke-width="1.5">
+                    <line x1="27.5" y1="0"  x2="16.25" y2="100"/>
+                    <line x1="35"   y1="0"  x2="27.5"  y2="100"/>
+                    <line x1="42.5" y1="0"  x2="38.75" y2="100"/>
+                    <line x1="50"   y1="0"  x2="50"    y2="100"/>
+                    <line x1="57.5" y1="0"  x2="61.25" y2="100"/>
+                    <line x1="65"   y1="0"  x2="72.5"  y2="100"/>
+                    <line x1="72.5" y1="0"  x2="83.75" y2="100"/>
+                  </g>
+                  <g stroke="var(--nb-cor-grid-linha)" stroke-width="1.5">
+                    <line x1="15" y1="33.3" x2="85" y2="33.3"/>
+                    <line x1="10" y1="66.6" x2="90" y2="66.6"/>
+                  </g>
+                </svg>
+                <div class="trapezio-touchpad"></div>
+              </div>
+              <div class="base-retangulo"></div>
+            </div>
+
+          </div><!-- /notebook-wrapper -->
+
+          <!-- Cursor animado (oculto no mobile via CSS) -->
+          <div class="cursor-anim">
+            <div class="cursor-click-dot"></div>
+            <svg class="cursor-svg" width="24" height="28" viewBox="0 0 24 28" fill="none">
+              <path d="M4 2L4 22L9 17L13 25L15.5 24L11.5 16H18L4 2Z" fill="white" stroke="rgba(0,0,0,0.5)" stroke-width="1"/>
+            </svg>
+          </div>
+
+          <!-- Popup (oculto no mobile via CSS) -->
+          <div class="popup-text">
+            <p>Seu negócio na web em <span>minutos</span> ⚡</p>
+          </div>
+
+        </div><!-- /notebook-scene -->
+      </div><!-- /hero-layout -->
+    </div><!-- /hero-inner -->
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- ══ CONTEÚDO que rola sobre o hero ══════════════════════ -->
+  <div class="content-wrap">
+
+    <!-- Onda de transição hero → branco -->
+    <div class="wave-top">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 C240,90 480,90 720,50 C960,10 1200,70 1440,0 L1440,90 L0,90 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+
+    <!-- BENEFÍCIOS (branco) -->
+    <section class="benefits" id="beneficios">
+      <h2 class="section-title reveal">Por que escolher <span class="accent">nossos modelos?</span></h2>
+      <div class="benefits-grid">
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">⚡</div>
+          <h3>Rápido e Prático</h3>
+          <p>Seu site pronto em minutos. Sem desenvolvimento demorado, sem burocracia.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">💎</div>
+          <h3>Design Profissional</h3>
+          <p>Layouts modernos, limpos e responsivos. Perfeito para qualquer dispositivo.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">💰</div>
+          <h3>Preço Justo</h3>
+          <p>Custo muito menor que um site personalizado. Investimento que cabe no seu bolso.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">🎨</div>
+          <h3>Personalizável</h3>
+          <p>Adapte cores, textos e imagens para combinar com a identidade da sua marca.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- BENEFÍCIOS -->
-    <section class="benefits">
-        <div class="container">
-            <h2 class="section-title">Por que escolher nossos modelos?</h2>
-            
-            <div class="benefits-grid">
-                <!-- Card 1 -->
-                <div class="benefit-card">
-                    <div class="benefit-icon">⚡</div>
-                    <h3>Rápido e Prático</h3>
-                    <p>Seu site pronto em minutos. Sem desenvolvimento demorado, sem burocracia.</p>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="benefit-card">
-                    <div class="benefit-icon">💎</div>
-                    <h3>Design Profissional</h3>
-                    <p>Layouts modernos, limpos e responsivos. Perfeito para qualquer dispositivo.</p>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="benefit-card">
-                    <div class="benefit-icon">💰</div>
-                    <h3>Preço Justo</h3>
-                    <p>Custo muito menor que um site personalizado. Investimento que cabe no seu bolso.</p>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="benefit-card">
-                    <div class="benefit-icon">🎨</div>
-                    <h3>Personalizável</h3>
-                    <p>Adapte cores, textos e imagens para combinar com a identidade da sua marca.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- COMO FUNCIONA -->
+    <!-- COMO FUNCIONA (dark) -->
     <section class="how-it-works" id="como-funciona">
-        <div class="container">
-            <h2 class="section-title">Como Funciona</h2>
-            <p class="section-subtitle">Apenas 3 passos simples para ter seu site no ar</p>
-
-            <div class="steps">
-                <!-- Passo 1 -->
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <h3>Escolha o Modelo</h3>
-                    <p>Navegue pelos nossos modelos e escolha o que mais combina com seu negócio.</p>
-                </div>
-
-                <!-- Passo 2 -->
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <h3>Entre em Contato</h3>
-                    <p>Fale conosco no WhatsApp e conte como você quer personalizar seu site.</p>
-                </div>
-
-                <!-- Passo 3 -->
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <h3>Receba e Publique</h3>
-                    <p>Receba seu site pronto, revisado e com todas as orientações para publicar.</p>
-                </div>
-            </div>
+      <h2 class="section-title light reveal">Como Funciona</h2>
+      <p class="section-subtitle reveal">Apenas 3 passos simples para ter seu site no ar</p>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-number">1</div>
+          <h3>Escolha o Modelo</h3>
+          <p>Navegue pelos nossos modelos e escolha o que mais combina com seu negócio.</p>
         </div>
+        <div class="step reveal">
+          <div class="step-number">2</div>
+          <h3>Entre em Contato</h3>
+          <p>Fale conosco no WhatsApp e conte como você quer personalizar seu site.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">3</div>
+          <h3>Receba e Publique</h3>
+          <p>Receba seu site pronto, revisado e com todas as orientações para publicar.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- CTA FINAL -->
-    <section class="cta-final">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Pronto para ter seu site profissional?</h2>
-                <p>Escolha seu modelo e comece agora mesmo</p>
-                <div class="cta-buttons">
-                    <a href="modelos.html" class="btn-primary">Ver Modelos</a>
-                    <a class="whatsapp btn-whatsapp" data-numero="87988096393" data-mensagem="Olá! Tenho interesse em um site profissional." target="_blank">Falar no WhatsApp</a>
+    <!-- PROPAGANDA (branca) -->
+    <section class="propaganda" id="propaganda">
+      <div class="propaganda-inner">
+        <h2 class="section-title reveal">Por que ter uma <span class="accent">landing page</span> faz diferença?</h2>
+        <p class="propaganda-lead reveal">
+          Ter um site hoje não é sobre ser grande. É sobre se posicionar bem.<br>
+          Em vez de espalhar informações, você entrega tudo em um só lugar — simples, claro e funcional.
+        </p>
+        <ul class="propaganda-list">
+          <li class="propaganda-item reveal">Transmite mais profissionalismo</li>
+          <li class="propaganda-item reveal">Centraliza suas informações</li>
+          <li class="propaganda-item reveal">Facilita o contato com clientes</li>
+          <li class="propaganda-item reveal">Funciona como link oficial do seu negócio</li>
+          <li class="propaganda-item reveal">Complementa suas redes sociais</li>
+        </ul>
+        <p class="propaganda-close reveal">
+          Redes sociais ajudam a divulgar. O site organiza, apresenta e converte.
+        </p>
+      </div>
+    </section>
 
-                </div>
-            </div>
+    <!-- FAQ (dark) -->
+    <section class="faq" id="faq">
+      <h2 class="section-title light reveal">Perguntas Frequentes</h2>
+      <div class="faq-list">
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">O que é uma landing page?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Uma landing page é uma página única, objetiva, criada para apresentar seu negócio, evento ou serviço e facilitar o contato com seus clientes, tudo em um só lugar.</p>
+          </div>
         </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Por que ter um site ou landing page hoje?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Porque ela funciona como seu ponto oficial na internet. É onde você mostra informações claras, passa mais profissionalismo e direciona as pessoas para o WhatsApp, formulário ou outro canal de contato.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Mas redes sociais não são suficientes?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Redes sociais ajudam a divulgar. O site organiza, apresenta e converte. Muitos negócios usam redes sociais para atrair atenção e o site para transformar interesse em contato real.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Que tipo de negócio pode usar uma landing page?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Praticamente qualquer um:</p>
+            <ul>
+              <li>Prestadores de serviços</li>
+              <li>Pequenos comércios</li>
+              <li>Eventos presenciais ou online</li>
+              <li>Profissionais autônomos</li>
+              <li>Projetos pessoais</li>
+            </ul>
+            <p style="margin-top:0.5rem">Se você precisa divulgar algo e facilitar o contato, uma landing page resolve.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Os modelos são personalizados?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sim. Os modelos servem como base visual e estrutural. Você escolhe o modelo, envia textos, imagens e informações, e o site é adaptado para o seu negócio.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Preciso entender de tecnologia?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Não. Você só precisa dizer o que quer divulgar. A parte técnica fica totalmente por nossa conta.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Funciona em celular?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sim. Todos os modelos são responsivos e se adaptam automaticamente para celular, tablet e computador.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Em quanto tempo meu site fica pronto?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Depende do modelo escolhido e do envio dos materiais, mas normalmente a entrega é rápida, já que trabalhamos com estruturas prontas e otimizadas.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Posso usar meu próprio domínio?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sim. Você pode usar um domínio próprio ou receber orientação para registrar um.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">E se eu quiser mudar algo depois?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Alterações e personalizações adicionais podem ser feitas mediante orçamento. Assim você paga apenas pelo que realmente precisa.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-question-text">Quando eu NÃO preciso de um site?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Se você não tem nada para divulgar, não recebe contatos online e não pretende usar um link oficial para apresentar seu negócio, talvez um site não seja necessário agora. Mas, quando surgir essa necessidade, a landing page é o caminho mais simples e rápido.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA FINAL (dark) -->
+    <section class="cta-final">
+      <div class="cta-inner">
+        <h2 class="reveal">Pronto para ter seu<br><span>site profissional?</span></h2>
+        <p class="reveal">Escolha seu modelo e comece agora mesmo</p>
+        <div class="cta-buttons reveal">
+          <a href="modelos.html" class="btn btn-p">Ver Modelos</a>
+          <a href="https://wa.me/5587988096393?text=Ol%C3%A1!%20Tenho%20interesse%20em%20um%20site%20profissional."
+             class="btn-whatsapp" target="_blank">
+            💬 Falar no WhatsApp
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- FOOTER -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">SuaWebPage</div>
-                <p>&copy; 2024 SuaWebPage. Sites profissionais para pequenos negócios.</p>
-                <div class="footer-links">
-                    <a href="https://wa.me/5587988096393" target="_blank">WhatsApp</a>
-                    <a href="mailto:contato@suawebpage.com.br">Email</a>
-                </div>
-            </div>
-        </div>
+      <div class="footer-logo">SuaWebPage</div>
+      <p>© 2024 SuaWebPage. Sites profissionais para pequenos negócios.</p>
+      <div class="footer-links">
+        <a href="https://wa.me/5587988096393" target="_blank">WhatsApp</a>
+        <a href="mailto:contato@suawebpage.com.br">Email</a>
+      </div>
     </footer>
 
-    <script src="assets/js/script.js"></script>
-    <script src="assets/js/menu.js"></script>
+  </div><!-- /content-wrap -->
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
