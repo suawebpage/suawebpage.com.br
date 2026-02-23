@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monteiro & Associados — Advocacia Empresarial</title>
+
+  <!-- ========================
+       PERSONALIZAR: Fontes
+       ======================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================================
+       VARIÁVEIS — PERSONALIZAR AQUI
+       ================================================ */
+    :root {
+      --bg:          #0e0d0b;
+      --bg2:         #141310;
+      --bg3:         #1c1a16;
+      --bg-light:    #f5f2ec;
+      --gold:        #c8a84b;     /* dourado principal — PERSONALIZAR */
+      --gold-lt:     #dfc06a;
+      --gold-dim:    rgba(200,168,75,0.15);
+      --cream:       #f0ead8;
+      --text:        #e8e2d4;     /* texto claro principal */
+      --text-md:     #b8b09e;     /* texto secundário */
+      --text-lt:     #786f60;     /* texto terciário */
+      --border:      rgba(200,168,75,0.18);
+      --border-lt:   rgba(240,234,216,0.08);
+
+      --font-display: 'Playfair Display', serif;
+      --font-body:    'Mulish', sans-serif;
+
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 2rem;
+      --space-lg: 4rem;
+      --space-xl: 7rem;
+
+      --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ================================================
+       RESET & BASE
+       ================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ================================================
+       UTILITÁRIOS
+       ================================================ */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    .section        { padding: var(--space-xl) 0; }
+    .section--bg2   { background: var(--bg2); }
+    .section--bg3   { background: var(--bg3); }
+    .section--light {
+      background: var(--bg-light);
+      color: #1a1710;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-sm);
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .eyebrow--dark { color: #7a6535; }
+    .eyebrow--dark::before { background: #7a6535; }
+
+    .title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .title--xl  { font-size: clamp(3rem, 7vw, 6.5rem); }
+    .title--lg  { font-size: clamp(2.2rem, 4.5vw, 4rem); }
+    .title--md  { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+
+    .title--light { color: #1a1710; }
+    .title em { font-style: italic; color: var(--gold); }
+
+    .h-rule { width: 100%; height: 1px; background: var(--border-lt); }
+
+    /* ================================================
+       BOTÕES
+       ================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2.2rem;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn--gold {
+      background: var(--gold);
+      color: var(--bg);
+    }
+    .btn--gold:hover {
+      background: var(--gold-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(200,168,75,0.3);
+    }
+
+    .btn--outline {
+      border: 1px solid var(--border);
+      color: var(--gold);
+      background: transparent;
+    }
+    .btn--outline:hover {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+    }
+
+    .btn--dark {
+      background: #1a1710;
+      color: var(--gold);
+      border: 1px solid rgba(200,168,75,0.3);
+    }
+    .btn--dark:hover {
+      background: #241f14;
+      border-color: var(--gold);
+    }
+
+    .btn--light {
+      background: var(--bg-light);
+      color: #1a1710;
+    }
+    .btn--light:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ================================================
+       NAVBAR
+       ================================================ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(14,13,11,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.3s ease;
+    }
+
+    .navbar__inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.1rem var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* PERSONALIZAR: nome do escritório */
+    .navbar__logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .navbar__logo span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.52rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-lt);
+    }
+
+    .navbar__links {
+      display: flex;
+      gap: var(--space-md);
+      list-style: none;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .navbar__links a {
+      color: var(--text-md);
+      transition: color var(--transition);
+    }
+    .navbar__links a:hover { color: var(--gold); }
+
+    @media (max-width: 768px) { .navbar__links { display: none; } }
+
+    /* ================================================
+       HERO
+       Personalizar: slogan, subtítulo, dados
+       ================================================ */
+    .hero {
+      min-height: 100svh;
+      padding-top: 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) { .hero { grid-template-columns: 1fr; } }
+
+    /* Padrão de linhas finas decorativo */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(200,168,75,0.03) 0px, rgba(200,168,75,0.03) 1px,
+        transparent 1px, transparent 80px
+      );
+      pointer-events: none;
+    }
+
+    .hero__left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--space-xl) var(--space-lg) var(--space-xl) var(--space-md);
+      border-right: 1px solid var(--border-lt);
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 768px) {
+      .hero__left { padding: var(--space-lg) var(--space-md); border-right: none; border-bottom: 1px solid var(--border-lt); }
+    }
+
+    /* PERSONALIZAR: ano de fundação */
+    .hero__since {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-lt);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero__since::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--text-lt);
+    }
+
+    /* PERSONALIZAR: slogan */
+    .hero__title { color: var(--cream); margin-bottom: var(--space-md); }
+
+    /* PERSONALIZAR: subtítulo */
+    .hero__subtitle {
+      font-size: 1rem;
+      color: var(--text-md);
+      max-width: 440px;
+      line-height: 1.8;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero__buttons { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+
+    /* Coluna direita */
+    .hero__right {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 768px) { .hero__right { min-height: 300px; } }
+
+    /* Visual com escudo */
+    .hero__visual {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      position: relative;
+      background: radial-gradient(ellipse at center, rgba(200,168,75,0.05) 0%, transparent 65%);
+    }
+
+    /* Escudo decorativo SVG */
+    .hero__shield {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero__shield svg {
+      width: min(280px, 60vw);
+      height: auto;
+      opacity: 0.08;
+    }
+
+    .hero__shield-text {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 600;
+      color: var(--gold);
+      opacity: 0.2;
+      letter-spacing: 0.05em;
+    }
+
+    /* Card de destaque */
+    .hero__stat {
+      position: absolute;
+      bottom: var(--space-md);
+      right: var(--space-md);
+      background: var(--gold);
+      color: var(--bg);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .hero__stat-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .hero__stat-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+      opacity: 0.8;
+    }
+
+    /* Faixa inferior */
+    .hero__bar {
+      background: var(--bg3);
+      border-top: 1px solid var(--border);
+      padding: 0.9rem var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .hero__bar-item {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-md);
+    }
+
+    .hero__bar-item strong { color: var(--gold); }
+
+    /* ================================================
+       NÚMEROS
+       ================================================ */
+    .numbers {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-lg) 0;
+    }
+
+    .numbers__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    @media (max-width: 700px) { .numbers__grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .numbers__item {
+      text-align: center;
+      padding: var(--space-md);
+      border-right: 1px solid var(--border-lt);
+      position: relative;
+    }
+
+    .numbers__item:last-child { border-right: none; }
+
+    .numbers__item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 24px; height: 2px;
+      background: var(--gold);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .numbers__item:hover::before { opacity: 1; }
+
+    .numbers__val {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .numbers__label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-md);
+      margin-top: 0.5rem;
+    }
+
+    /* ================================================
+       ÁREAS DE ATUAÇÃO
+       Personalizar: áreas e descrições
+       ================================================ */
+    .areas { }
+
+    .areas__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1px;
+      background: var(--border-lt);
+      border: 1px solid var(--border-lt);
+      margin-top: var(--space-lg);
+    }
+
+    .area-card {
+      background: var(--bg);
+      padding: var(--space-md);
+      transition: background var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .area-card:hover { background: var(--bg3); }
+
+    /* Linha dourada lateral */
+    .area-card::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.4s ease;
+    }
+
+    .area-card:hover::after { transform: scaleY(1); }
+
+    .area-card__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+    }
+
+    .area-card__num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 400;
+      color: var(--gold);
+      opacity: 0.2;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .area-card__icon {
+      font-size: 1.6rem;
+    }
+
+    /* PERSONALIZAR: nome da área */
+    .area-card__title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+
+    /* PERSONALIZAR: descrição */
+    .area-card__desc {
+      font-size: 0.88rem;
+      color: var(--text-md);
+      line-height: 1.75;
+    }
+
+    .area-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: var(--space-sm);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .area-card:hover .area-card__link { opacity: 1; transform: translateX(0); }
+
+    /* ================================================
+       SOBRE — SEÇÃO CLARA
+       Personalizar: texto e diferenciais
+       ================================================ */
+    .about { }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    @media (max-width: 768px) { .about__grid { grid-template-columns: 1fr; } }
+
+    /* Foto placeholder */
+    .about__photo-wrap { position: relative; }
+
+    .about__photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      /* PERSONALIZAR: background-image: url('foto-escritorio.jpg') center/cover */
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(200,168,75,0.03) 0px, rgba(200,168,75,0.03) 1px,
+          transparent 1px, transparent 24px
+        ),
+        #1c1a16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-lt);
+      flex-direction: column;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .about__photo span:first-child { font-size: 3rem; opacity: 0.12; }
+
+    /* Moldura dourada */
+    .about__photo::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(200,168,75,0.12);
+      pointer-events: none;
+    }
+
+    /* Chip de credencial */
+    .about__chip {
+      position: absolute;
+      bottom: -var(--space-sm);
+      bottom: calc(-1 * var(--space-sm));
+      right: calc(-1 * var(--space-sm));
+      background: var(--gold);
+      color: var(--bg);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .about__chip span {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 500;
+      opacity: 0.75;
+      margin-top: 0.2rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* Texto sobre */
+    .about__text-col { }
+
+    .about__body {
+      font-size: 1rem;
+      color: var(--text-md);
+      line-height: 1.85;
+      margin-top: var(--space-sm);
+    }
+
+    /* Citação em destaque */
+    .about__quote {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.45;
+      border-left: 3px solid var(--gold);
+      padding-left: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    /* Diferenciais */
+    .diferenciais {
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border-lt);
+    }
+
+    .dif-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--border-lt);
+      transition: background var(--transition);
+    }
+
+    .dif-item:last-child { border-bottom: none; }
+    .dif-item:hover { background: var(--bg3); }
+
+    .dif-item__icon {
+      width: 34px; height: 34px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      margin-top: 0.1rem;
+    }
+
+    .dif-item__title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+
+    .dif-item__desc {
+      font-size: 0.82rem;
+      color: var(--text-md);
+      line-height: 1.6;
+    }
+
+    /* ================================================
+       EQUIPE
+       Personalizar: advogados, cargos, OABs
+       ================================================ */
+    .team { }
+
+    .team__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .team-card {
+      border: 1px solid var(--border-lt);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .team-card:hover { border-color: var(--border); transform: translateY(-4px); }
+
+    .team-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .team-card:hover::before { transform: scaleX(1); }
+
+    /* PERSONALIZAR: foto — background-image: url('foto.jpg') center/cover */
+    .team-card__photo {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--bg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--gold);
+      opacity: 0.3;
+      position: relative;
+    }
+
+    /* Inicial no fundo */
+    .team-card:nth-child(1) .team-card__photo { background: #1a1912; }
+    .team-card:nth-child(2) .team-card__photo { background: #121618; }
+    .team-card:nth-child(3) .team-card__photo { background: #181215; }
+    .team-card:nth-child(4) .team-card__photo { background: #121816; }
+
+    .team-card__info {
+      padding: var(--space-sm) var(--space-md);
+      border-top: 1px solid var(--border-lt);
+    }
+
+    /* PERSONALIZAR: nome */
+    .team-card__name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    /* PERSONALIZAR: área */
+    .team-card__role {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0.25rem 0;
+    }
+
+    /* PERSONALIZAR: OAB */
+    .team-card__oab {
+      font-size: 0.72rem;
+      color: var(--text-md);
+    }
+
+    /* ================================================
+       DEPOIMENTOS
+       Personalizar: textos e autores
+       ================================================ */
+    .testimonials { }
+
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .testi {
+      border: 1px solid var(--border-lt);
+      padding: var(--space-md);
+      transition: border-color var(--transition);
+      position: relative;
+    }
+
+    .testi:hover { border-color: var(--border); }
+
+    .testi__mark {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.12;
+      line-height: 0.8;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* PERSONALIZAR: texto */
+    .testi__text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: var(--space-md);
+    }
+
+    .testi__rule {
+      width: 28px; height: 1px;
+      background: var(--gold);
+      margin-bottom: var(--space-sm);
+    }
+
+    .testi__name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .testi__company {
+      font-size: 0.72rem;
+      color: var(--text-md);
+      margin-top: 0.2rem;
+    }
+
+    /* ================================================
+       ARTIGOS / BLOG
+       Personalizar: títulos e trechos
+       ================================================ */
+    .articles { }
+
+    .articles__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: var(--space-lg);
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .articles__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 900px) {
+      .articles__grid { grid-template-columns: 1fr 1fr; }
+      .article--featured { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 550px) {
+      .articles__grid { grid-template-columns: 1fr; }
+    }
+
+    .article {
+      border: 1px solid var(--border-lt);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .article:hover { border-color: var(--border); background: var(--bg3); }
+
+    .article__area {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* PERSONALIZAR: título */
+    .article__title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+
+    .article--featured .article__title { font-size: 1.8rem; }
+
+    /* PERSONALIZAR: trecho */
+    .article__excerpt {
+      font-size: 0.85rem;
+      color: var(--text-md);
+      line-height: 1.75;
+      flex: 1;
+    }
+
+    .article__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--border-lt);
+      font-size: 0.68rem;
+      color: var(--text-md);
+    }
+
+    .article__read {
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.65rem;
+    }
+
+    /* ================================================
+       CONTATO
+       Personalizar: dados e formulário
+       ================================================ */
+    .contact { }
+
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    @media (max-width: 768px) { .contact__grid { grid-template-columns: 1fr; } }
+
+    .contact__subtitle {
+      font-size: 1rem;
+      color: var(--text-md);
+      max-width: 420px;
+      line-height: 1.8;
+      margin: var(--space-sm) 0 var(--space-lg);
+    }
+
+    /* Opções de contato */
+    .contact__options { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+    .contact-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-lt);
+      transition: var(--transition);
+    }
+
+    .contact-option:hover {
+      border-color: var(--border);
+      background: var(--bg3);
+      transform: translateX(4px);
+    }
+
+    .contact-option__icon {
+      width: 40px; height: 40px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-option__label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-lt);
+    }
+
+    .contact-option__value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .contact-option__arrow {
+      margin-left: auto;
+      color: var(--text-lt);
+      font-size: 1rem;
+      transition: transform var(--transition), color var(--transition);
+    }
+
+    .contact-option:hover .contact-option__arrow {
+      transform: translateX(4px);
+      color: var(--gold);
+    }
+
+    /* Formulário */
+    .contact__form { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-md);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      background: var(--bg3);
+      border: 1px solid var(--border-lt);
+      color: var(--text);
+      padding: 0.8rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 400;
+      outline: none;
+      width: 100%;
+      transition: border-color var(--transition);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus { border-color: var(--gold); }
+
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: var(--text-lt);
+    }
+
+    .form-select option { background: var(--bg2); color: var(--text); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-lgpd {
+      font-size: 0.72rem;
+      color: var(--text-lt);
+      line-height: 1.5;
+    }
+
+    .form-lgpd a { color: var(--text-md); text-decoration: underline; }
+
+    /* ================================================
+       FOOTER
+       ================================================ */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border-lt);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+    }
+
+    .footer__inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--border-lt);
+    }
+
+    @media (max-width: 768px) { .footer__inner { grid-template-columns: 1fr; gap: var(--space-md); } }
+
+    .footer__logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .footer__logo em { font-style: italic; color: var(--gold); }
+
+    .footer__desc {
+      font-size: 0.82rem;
+      color: var(--text-md);
+      line-height: 1.7;
+      margin-top: 0.5rem;
+      max-width: 280px;
+    }
+
+    .footer__heading {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: var(--space-sm);
+    }
+
+    .footer__links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer__links a {
+      font-size: 0.85rem;
+      color: var(--text-md);
+      transition: color var(--transition);
+    }
+
+    .footer__links a:hover { color: var(--text); }
+
+    .footer__bottom {
+      max-width: 1120px;
+      margin: var(--space-md) auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.68rem;
+      color: var(--text-lt);
+    }
+
+    /* ================================================
+       ANIMAÇÕES
+       ================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .reveal--d1 { transition-delay: 0.1s; }
+    .reveal--d2 { transition-delay: 0.22s; }
+    .reveal--d3 { transition-delay: 0.36s; }
+    .reveal--d4 { transition-delay: 0.5s; }
+
+    @media (max-width: 768px) { :root { --space-xl: 5rem; --space-lg: 3rem; } }
+  </style>
+</head>
+<body>
+
+  <!-- ========================
+       NAVBAR
+       Personalizar: nome, links
+       ======================== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <!-- PERSONALIZAR: nome do escritório -->
+      <div class="navbar__logo">
+        Monteiro &amp; Associados
+        <span>Advocacia &amp; Consultoria Jurídica</span>
+      </div>
+      <ul class="navbar__links">
+        <li><a href="#areas">Áreas</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+        <li><a href="#artigos">Artigos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="#contato" class="btn btn--gold" style="font-size:0.68rem; padding:0.7rem 1.5rem;">
+        Consulta gratuita
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- ========================
+       HERO
+       Personalizar: slogan, subtítulo, dados
+       ======================== -->
+  <section class="hero" id="inicio">
+    <div class="hero__left">
+      <!-- PERSONALIZAR: ano de fundação -->
+      <p class="hero__since reveal">Fundado em 1998</p>
+
+      <!-- PERSONALIZAR: slogan principal -->
+      <h1 class="title title--xl hero__title reveal reveal--d1">
+        Direito com<br />
+        <em>estratégia</em><br />
+        e resultado.
+      </h1>
+
+      <!-- PERSONALIZAR: subtítulo -->
+      <p class="hero__subtitle reveal reveal--d2">
+        Assessoria jurídica empresarial de alto nível para empresas que precisam de soluções sólidas, discretas e eficazes em todo o Brasil.
+      </p>
+
+      <div class="hero__buttons reveal reveal--d3">
+        <a href="#contato" class="btn btn--gold">Falar com um advogado</a>
+        <a href="#areas" class="btn btn--outline">Nossas áreas</a>
+      </div>
+    </div>
+
+    <div class="hero__right">
+      <div class="hero__visual">
+        <div class="hero__shield">
+          <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100 8 L192 48 L192 118 C192 170 150 212 100 232 C50 212 8 170 8 118 L8 48 Z" stroke="#c8a84b" stroke-width="1.5" fill="none"/>
+            <path d="M100 28 L172 62 L172 118 C172 158 140 192 100 210 C60 192 28 158 28 118 L28 62 Z" stroke="#c8a84b" stroke-width="0.75" fill="none" stroke-dasharray="4 4"/>
+            <line x1="100" y1="28" x2="100" y2="210" stroke="#c8a84b" stroke-width="0.5" opacity="0.5"/>
+            <line x1="28" y1="119" x2="172" y2="119" stroke="#c8a84b" stroke-width="0.5" opacity="0.5"/>
+          </svg>
+          <div class="hero__shield-text">M&amp;A</div>
+        </div>
+
+        <!-- PERSONALIZAR: número de destaque -->
+        <div class="hero__stat">
+          <div class="hero__stat-num">+2.400</div>
+          <div class="hero__stat-label">Casos resolvidos</div>
+        </div>
+      </div>
+
+      <!-- PERSONALIZAR: info da barra inferior -->
+      <div class="hero__bar">
+        <span class="hero__bar-item">⚖ OAB/SP <strong>123.456</strong></span>
+        <span class="hero__bar-item">📍 São Paulo, SP</span>
+        <span class="hero__bar-item">Seg–Sex <strong>9h–18h</strong></span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================
+       NÚMEROS
+       Personalizar: valores e rótulos
+       ======================== -->
+  <div class="numbers">
+    <div class="container">
+      <div class="numbers__grid">
+        <!-- PERSONALIZAR: números de credibilidade -->
+        <div class="numbers__item reveal">
+          <div class="numbers__val">27</div>
+          <div class="numbers__label">Anos de atuação</div>
+        </div>
+        <div class="numbers__item reveal reveal--d1">
+          <div class="numbers__val">98%</div>
+          <div class="numbers__label">Taxa de êxito</div>
+        </div>
+        <div class="numbers__item reveal reveal--d2">
+          <div class="numbers__val">850+</div>
+          <div class="numbers__label">Clientes ativos</div>
+        </div>
+        <div class="numbers__item reveal reveal--d3">
+          <div class="numbers__val">18</div>
+          <div class="numbers__label">Advogados</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================
+       ÁREAS DE ATUAÇÃO
+       Personalizar: áreas, ícones e descrições
+       ======================== -->
+  <section class="section" id="areas">
+    <div class="container">
+      <div class="eyebrow reveal">Especialidades</div>
+      <h2 class="title title--lg reveal reveal--d1">Áreas de <em>atuação</em></h2>
+
+      <div class="areas__grid">
+
+        <!-- PERSONALIZAR: cada área -->
+        <div class="area-card reveal">
+          <div class="area-card__head">
+            <div class="area-card__num">01</div>
+            <div class="area-card__icon">🏢</div>
+          </div>
+          <h3 class="area-card__title">Direito Empresarial</h3>
+          <p class="area-card__desc">Constituição de empresas, contratos comerciais, fusões, aquisições e governança corporativa.</p>
+          <a href="#" class="area-card__link">Saiba mais →</a>
+        </div>
+
+        <div class="area-card reveal reveal--d1">
+          <div class="area-card__head">
+            <div class="area-card__num">02</div>
+            <div class="area-card__icon">⚖️</div>
+          </div>
+          <h3 class="area-card__title">Contencioso Cível</h3>
+          <p class="area-card__desc">Representação em disputas cíveis, mediações, arbitragens e litígios em todas as instâncias.</p>
+          <a href="#" class="area-card__link">Saiba mais →</a>
+        </div>
+
+        <div class="area-card reveal reveal--d2">
+          <div class="area-card__head">
+            <div class="area-card__num">03</div>
+            <div class="area-card__icon">👥</div>
+          </div>
+          <h3 class="area-card__title">Trabalhista</h3>
+          <p class="area-card__desc">Consultoria preventiva, defesa em reclamações trabalhistas e compliance trabalhista.</p>
+          <a href="#" class="area-card__link">Saiba mais →</a>
+        </div>
+
+        <div class="area-card reveal">
+          <div class="area-card__head">
+            <div class="area-card__num">04</div>
+            <div class="area-card__icon">🏦</div>
+          </div>
+          <h3 class="area-card__title">Tributário</h3>
+          <p class="area-card__desc">Planejamento tributário, defesa em autuações fiscais, teses tributárias e recuperação de créditos.</p>
+          <a href="#" class="area-card__link">Saiba mais →</a>
+        </div>
+
+        <div class="area-card reveal reveal--d1">
+          <div class="area-card__head">
+            <div class="area-card__num">05</div>
+            <div class="area-card__icon">🔒</div>
+          </div>
+          <h3 class="area-card__title">LGPD &amp; Privacidade</h3>
+          <p class="area-card__desc">Adequação à LGPD, políticas de privacidade, DPO terceirizado e gestão de incidentes de dados.</p>
+          <a href="#" class="area-card__link">Saiba mais →</a>
+        </div>
+
+        <div class="area-card reveal reveal--d2">
+          <div class="area-card__head">
+            <div class="area-card__num">06</div>
+            <div class="area-card__icon">🌐</div>
+          </div>
+          <h3 class="area-card__title">Contratos Internacionais</h3>
+          <p class="area-card__desc">Negociação e revisão de contratos cross-border, joint ventures e M&amp;A internacional.</p>
+          <a href="#" class="area-card__link">Saiba mais →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="h-rule"></div>
+
+
+  <!-- ========================
+       SOBRE O ESCRITÓRIO
+       Personalizar: texto, foto, diferenciais
+       ======================== -->
+  <section class="section section--bg2" id="sobre">
+    <div class="container">
+      <div class="about__grid">
+
+        <div class="about__photo-wrap reveal">
+          <!-- PERSONALIZAR: foto real — background-image: url('foto.jpg') center/cover -->
+          <div class="about__photo">
+            <span>🏛</span>
+            <span>Foto do escritório</span>
+          </div>
+          <!-- PERSONALIZAR: destaque de credencial -->
+          <div class="about__chip">
+            OAB/SP Regulares
+            <span>Registro verificado · Est. 1998</span>
+          </div>
+        </div>
+
+        <div class="about__text-col">
+          <div class="eyebrow reveal">O escritório</div>
+          <h2 class="title title--lg reveal reveal--d1">Tradição &amp; <em>excelência</em></h2>
+
+          <!-- PERSONALIZAR: texto sobre o escritório -->
+          <p class="about__body reveal reveal--d2">
+            Fundado em <strong style="color:var(--cream);">1998</strong>, o escritório Monteiro &amp; Associados consolidou sua reputação ao longo de mais de duas décadas como referência em assessoria jurídica empresarial no Brasil.
+          </p>
+
+          <blockquote class="about__quote reveal reveal--d3">
+            "Nosso compromisso não termina no processo. Ele começa quando o cliente precisa de nós."
+          </blockquote>
+
+          <p class="about__body reveal reveal--d3">
+            Atendemos desde startups em fase de estruturação até grupos empresariais de grande porte, com a mesma dedicação, sigilo e excelência.
+          </p>
+
+          <!-- PERSONALIZAR: diferenciais -->
+          <div class="diferenciais reveal reveal--d4">
+            <div class="dif-item">
+              <div class="dif-item__icon">🛡</div>
+              <div>
+                <div class="dif-item__title">Sigilo absoluto</div>
+                <div class="dif-item__desc">Toda informação é tratada com máximo nível de confidencialidade, conforme o Código de Ética da OAB.</div>
+              </div>
+            </div>
+            <div class="dif-item">
+              <div class="dif-item__icon">🎯</div>
+              <div>
+                <div class="dif-item__title">Foco em resultado</div>
+                <div class="dif-item__desc">Não vendemos horas, entregamos soluções. Nosso sucesso é medido pelo seu.</div>
+              </div>
+            </div>
+            <div class="dif-item">
+              <div class="dif-item__icon">📱</div>
+              <div>
+                <div class="dif-item__title">Atendimento ágil</div>
+                <div class="dif-item__desc">Canal exclusivo para clientes com resposta garantida em até 4 horas úteis.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="h-rule"></div>
+
+
+  <!-- ========================
+       EQUIPE
+       Personalizar: advogados, áreas, OABs
+       ======================== -->
+  <section class="section" id="equipe">
+    <div class="container">
+      <div class="eyebrow reveal">Nossos advogados</div>
+      <h2 class="title title--lg reveal reveal--d1">A <em>equipe</em></h2>
+
+      <div class="team__grid">
+
+        <!-- PERSONALIZAR: cada membro -->
+        <div class="team-card reveal">
+          <div class="team-card__photo">RM</div>
+          <div class="team-card__info">
+            <div class="team-card__name">Ricardo Monteiro</div>
+            <div class="team-card__role">Sócio-Fundador · Empresarial</div>
+            <div class="team-card__oab">OAB/SP 123.456</div>
+          </div>
+        </div>
+
+        <div class="team-card reveal reveal--d1">
+          <div class="team-card__photo">CS</div>
+          <div class="team-card__info">
+            <div class="team-card__name">Carla Souza</div>
+            <div class="team-card__role">Sócia · Tributário</div>
+            <div class="team-card__oab">OAB/SP 234.567</div>
+          </div>
+        </div>
+
+        <div class="team-card reveal reveal--d2">
+          <div class="team-card__photo">TL</div>
+          <div class="team-card__info">
+            <div class="team-card__name">Thiago Lima</div>
+            <div class="team-card__role">Associado · Trabalhista</div>
+            <div class="team-card__oab">OAB/SP 345.678</div>
+          </div>
+        </div>
+
+        <div class="team-card reveal reveal--d3">
+          <div class="team-card__photo">AP</div>
+          <div class="team-card__info">
+            <div class="team-card__name">Amanda Pires</div>
+            <div class="team-card__role">Associada · LGPD &amp; Tech</div>
+            <div class="team-card__oab">OAB/SP 456.789</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="h-rule"></div>
+
+
+  <!-- ========================
+       DEPOIMENTOS
+       Personalizar: textos e clientes
+       ======================== -->
+  <section class="section section--bg3" id="depoimentos">
+    <div class="container">
+      <div class="eyebrow reveal">O que dizem nossos clientes</div>
+      <h2 class="title title--lg reveal reveal--d1">Confiança <em>construída</em></h2>
+
+      <div class="testimonials__grid">
+
+        <div class="testi reveal">
+          <div class="testi__mark">"</div>
+          <p class="testi__text">O escritório Monteiro nos deu segurança total durante uma aquisição de alto risco. A competência técnica e a agilidade foram fundamentais para fecharmos o negócio no prazo.</p>
+          <div class="testi__rule"></div>
+          <div class="testi__name">Marco Antunes</div>
+          <div class="testi__company">CEO — Grupo Horizonte S.A.</div>
+        </div>
+
+        <div class="testi reveal reveal--d1">
+          <div class="testi__mark">"</div>
+          <p class="testi__text">Após anos sofrendo com autuações fiscais, encontrei no Monteiro &amp; Associados a estratégia tributária que precisávamos. Recuperamos créditos que nem sabíamos que existiam.</p>
+          <div class="testi__rule"></div>
+          <div class="testi__name">Patrícia Ramos</div>
+          <div class="testi__company">Diretora Financeira — FastLog Transportes</div>
+        </div>
+
+        <div class="testi reveal reveal--d2">
+          <div class="testi__mark">"</div>
+          <p class="testi__text">A adequação à LGPD foi feita com eficiência e sem burocracia. Nossa startup ficou compliance em menos de 60 dias, com toda a documentação em ordem.</p>
+          <div class="testi__rule"></div>
+          <div class="testi__name">Felipe Torres</div>
+          <div class="testi__company">Fundador — DataPulse Tech</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="h-rule"></div>
+
+
+  <!-- ========================
+       ARTIGOS / BLOG
+       Personalizar: títulos, áreas, trechos
+       ======================== -->
+  <section class="section" id="artigos">
+    <div class="container">
+      <div class="articles__header">
+        <div>
+          <div class="eyebrow reveal">Publicações</div>
+          <h2 class="title title--lg reveal reveal--d1">Artigos <em>jurídicos</em></h2>
+        </div>
+        <a href="#" class="btn btn--outline reveal" style="font-size:0.68rem;">Ver todos</a>
+      </div>
+
+      <div class="articles__grid">
+
+        <!-- PERSONALIZAR: artigo em destaque -->
+        <div class="article article--featured reveal">
+          <div class="article__area">Tributário</div>
+          <h3 class="article__title">A Reforma Tributária e os Impactos para Empresas do Simples Nacional</h3>
+          <p class="article__excerpt">A aprovação da Reforma Tributária trouxe mudanças significativas na estrutura de impostos sobre consumo. Analisamos os principais impactos para pequenas e médias empresas enquadradas no Simples Nacional e as estratégias de adaptação recomendadas...</p>
+          <div class="article__footer">
+            <span>15 Jan 2025 · 8 min</span>
+            <span class="article__read">Ler artigo →</span>
+          </div>
+        </div>
+
+        <!-- PERSONALIZAR: artigo 2 -->
+        <div class="article reveal reveal--d1">
+          <div class="article__area">LGPD</div>
+          <h3 class="article__title">Incidentes de Dados: O Que Fazer nas Primeiras 72 Horas</h3>
+          <p class="article__excerpt">O prazo legal exige agilidade. Conheça o protocolo de resposta a incidentes que recomendamos.</p>
+          <div class="article__footer">
+            <span>03 Fev 2025</span>
+            <span class="article__read">Ler →</span>
+          </div>
+        </div>
+
+        <!-- PERSONALIZAR: artigo 3 -->
+        <div class="article reveal reveal--d2">
+          <div class="article__area">Trabalhista</div>
+          <h3 class="article__title">Trabalho Híbrido e os Novos Riscos Trabalhistas em 2025</h3>
+          <p class="article__excerpt">Controle de jornada, home office e reembolso de despesas: o que a jurisprudência recente nos diz.</p>
+          <div class="article__footer">
+            <span>20 Jan 2025</span>
+            <span class="article__read">Ler →</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="h-rule"></div>
+
+
+  <!-- ========================
+       CONTATO
+       Personalizar: dados e formulário
+       ======================== -->
+  <section class="section section--bg2" id="contato">
+    <div class="container">
+      <div class="contact__grid">
+
+        <div>
+          <div class="eyebrow reveal">Fale conosco</div>
+          <h2 class="title title--lg reveal reveal--d1">Agende sua <em>consulta</em></h2>
+          <p class="contact__subtitle reveal reveal--d2">
+            A primeira consulta é gratuita e sem compromisso. Nosso time analisará seu caso e indicará o melhor caminho.
+          </p>
+
+          <div class="contact__options reveal reveal--d3">
+
+            <!-- PERSONALIZAR: telefone -->
+            <a href="tel:+551130000000" class="contact-option">
+              <div class="contact-option__icon">📞</div>
+              <div>
+                <div class="contact-option__label">Telefone</div>
+                <div class="contact-option__value">(11) 3000-0000</div>
+              </div>
+              <span class="contact-option__arrow">→</span>
+            </a>
+
+            <!-- PERSONALIZAR: WhatsApp -->
+            <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta." 
+               class="contact-option" target="_blank">
+              <div class="contact-option__icon">💬</div>
+              <div>
+                <div class="contact-option__label">WhatsApp</div>
+                <div class="contact-option__value">(11) 99999-9999</div>
+              </div>
+              <span class="contact-option__arrow">→</span>
+            </a>
+
+            <!-- PERSONALIZAR: e-mail -->
+            <a href="mailto:contato@monteiroassociados.adv.br" class="contact-option">
+              <div class="contact-option__icon">✉️</div>
+              <div>
+                <div class="contact-option__label">E-mail</div>
+                <div class="contact-option__value">contato@monteiroassociados.adv.br</div>
+              </div>
+              <span class="contact-option__arrow">→</span>
+            </a>
+
+            <!-- PERSONALIZAR: endereço -->
+            <div class="contact-option">
+              <div class="contact-option__icon">📍</div>
+              <div>
+                <div class="contact-option__label">Endereço</div>
+                <div class="contact-option__value">Av. Paulista, 1000 — 12º andar, SP</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Formulário -->
+        <div class="contact__form reveal reveal--d2">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nome completo</label>
+              <input class="form-input" type="text" placeholder="Seu nome" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Empresa</label>
+              <input class="form-input" type="text" placeholder="Nome da empresa" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Telefone</label>
+              <input class="form-input" type="tel" placeholder="(11) 99999-9999" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">E-mail</label>
+              <input class="form-input" type="email" placeholder="seu@email.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Área de interesse</label>
+            <!-- PERSONALIZAR: opções de área -->
+            <select class="form-select">
+              <option value="">Selecione a área</option>
+              <option>Direito Empresarial</option>
+              <option>Contencioso Cível</option>
+              <option>Trabalhista</option>
+              <option>Tributário</option>
+              <option>LGPD &amp; Privacidade</option>
+              <option>Contratos Internacionais</option>
+              <option>Outra</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descreva brevemente seu caso</label>
+            <textarea class="form-textarea" placeholder="Conte-nos sobre sua necessidade jurídica..."></textarea>
+          </div>
+          <p class="form-lgpd">
+            Ao enviar, você concorda com nossa <a href="#">Política de Privacidade</a>. Dados tratados com sigilo absoluto conforme a LGPD.
+          </p>
+          <button class="btn btn--gold" id="form-btn" style="width:100%; justify-content:center; margin-top:0.5rem; padding:1rem;">
+            Solicitar consulta gratuita
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================
+       FOOTER
+       Personalizar: nome, links, OAB
+       ======================== -->
+  <footer>
+    <div class="footer__inner">
+      <div>
+        <div class="footer__logo">Monteiro &amp; <em>Associados</em></div>
+        <p class="footer__desc">Advocacia e consultoria jurídica empresarial. São Paulo, SP — Desde 1998.</p>
+      </div>
+      <div>
+        <div class="footer__heading">Áreas</div>
+        <ul class="footer__links">
+          <li><a href="#">Direito Empresarial</a></li>
+          <li><a href="#">Contencioso Cível</a></li>
+          <li><a href="#">Trabalhista</a></li>
+          <li><a href="#">Tributário</a></li>
+          <li><a href="#">LGPD &amp; Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__heading">Escritório</div>
+        <ul class="footer__links">
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Nossa equipe</a></li>
+          <li><a href="#">Publicações</a></li>
+          <li><a href="#">Contato</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Monteiro &amp; Associados Advocacia. OAB/SP 123.456. Todos os direitos reservados.</span>
+      <span>Modelo por SuaWebPage · Jurídico Essencial</span>
+    </div>
+  </footer>
+
+
+  <!-- ================================================
+       JAVASCRIPT
+       ================================================ -->
+  <script>
+    // Scroll reveal
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Navbar hide/show
+    let last = 0;
+    const nav = document.getElementById('navbar');
+    nav.style.transition = 'transform 0.3s ease';
+    window.addEventListener('scroll', () => {
+      const curr = window.scrollY;
+      nav.style.transform = (curr > last && curr > 80) ? 'translateY(-100%)' : 'translateY(0)';
+      last = curr;
+    }, { passive: true });
+
+    // Formulário feedback
+    document.getElementById('form-btn').addEventListener('click', function(e) {
+      e.preventDefault();
+      this.textContent = '✓ Solicitação enviada com sucesso!';
+      this.style.background = '#8a7030';
+      this.style.pointerEvents = 'none';
+      setTimeout(() => {
+        this.textContent = 'Solicitar consulta gratuita';
+        this.style.background = '';
+        this.style.pointerEvents = '';
+      }, 4000);
+    });
+  </script>
+
+</body>
+</html>

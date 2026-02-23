@@ -12,7 +12,7 @@ const modelosDB = {
         nome: 'Negócios Pro',
         descricao: 'Um modelo profissional e moderno, perfeito para empresas e prestadores de serviços que desejam ter uma presença online forte e confiável.',
         preco: 497,
-        imagem: 'https://placehold.co/800x600/1e293b/94a3b8?text=Negócios+Pro',
+        imagem: 'assets/img/preview-models/full-preview/suawebpage.png',
         incluso: [
             'Design responsivo (funciona em celular, tablet e desktop)',
             'Página principal completa',
@@ -215,7 +215,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Atualiza link do WhatsApp
     const btnWhatsApp = document.getElementById('btn-whatsapp-modelo');
     const mensagemWhatsApp = `Olá! Tenho interesse no modelo *${modelo.nome}* (R$ ${modelo.preco}).`;
-    btnWhatsApp.href = criarLinkWhatsApp('5511999999999', mensagemWhatsApp);
+    btnWhatsApp.href = criarLinkWhatsApp('87988096393', mensagemWhatsApp);
     
     
     // ========================================

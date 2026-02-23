@@ -800,11 +800,33 @@ a {
     height: fit-content;
 }
 
-.detalhes-imagem img {
-    width: 100%;
+/* A JANELA */
+.preview-container {
+    height: 400px;       /* altura visível */
+    overflow: hidden;    /* corta o resto */
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-lg);
+}
+
+/* A IMAGEM REAL */
+.preview-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    animation: scrollPreview 4s linear ;
+}
+
+@keyframes scrollPreview {
+    0% {
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-60%);
+    }
+    100% {
+        transform: translateY(0);
+    }
 }
 
 .detalhes-info h1 {
