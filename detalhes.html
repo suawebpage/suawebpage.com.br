@@ -1,3 +1,4 @@
+<!--detalhes.html-->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -17,7 +18,7 @@
                     <a href="index.html">Início</a>
                     <a href="modelos.html">Modelos</a>
                     <a href="index.html#como-funciona">Como Funciona</a>
-                    <a href="https://wa.me/5511999999999" class="btn-secondary" target="_blank">WhatsApp</a>
+                    <a class="whatsapp btn-secondary" data-numero="87988096393" data-mensagem="" target="_blank">WhatsApp</a>
                 </nav>
                 
                 <!-- Botão Hambúrguer (Mobile) -->
@@ -42,10 +43,9 @@
         <div class="sidebar-menu">
             <a href="index.html" class="sidebar-link">Início</a>
             <a href="modelos.html" class="sidebar-link">Modelos</a>
-            <a href="index.html#como-funciona" class="sidebar-link">Como Funciona</a>
-            <a href="https://wa.me/5511999999999" class="sidebar-link sidebar-link-whatsapp" target="_blank">
-                💬 WhatsApp
+            <a href="index.html#como-funciona" class="sidebar-link">Como Funciona</a>                
             </a>
+            <a class="whatsapp sidebar-link sidebar-link-whatsapp" data-numero="87988096393" data-mensagem="" target="_blank">💬 WhatsApp</a>
         </div>
     </nav>
 
@@ -59,7 +59,9 @@
             <div class="detalhes-grid">
                 <!-- COLUNA ESQUERDA - IMAGEM -->
                 <div class="detalhes-imagem">
-                    <img src="https://placehold.co/800x600/1e293b/94a3b8?text=Preview+do+Modelo" alt="Preview do Modelo" id="modelo-preview">
+                    <div class="preview-container">
+                        <img src="https://placehold.co/800x600/1e293b/94a3b8?text=Preview+do+Modelo" class="preview-img" id="modelo-preview" alt="Preview do Modelo">
+                    </div>
                 </div>
 
                 <!-- COLUNA DIREITA - INFORMAÇÕES -->
@@ -108,9 +110,8 @@
 
                     <!-- BOTÃO DE AÇÃO -->
                     <div class="detalhes-cta">
-                        <a href="https://wa.me/5511999999999?text=Olá!%20Tenho%20interesse%20no%20modelo%20Negócios%20Pro." class="btn-whatsapp-grande" target="_blank" id="btn-whatsapp-modelo">
-                            💬 Quero esse modelo no WhatsApp
                         </a>
+                        <a class="whatsapp btn-whatsapp-grande" id="btn-whatsapp-modelo" data-numero="87988096393" data-mensagem="Olá! Tenho interesse no modelo Negócios Pro." target="_blank">💬 Quero esse modelo no WhatsApp</a>
                         <p class="detalhes-garantia">
                             ⚡ Resposta rápida garantida
                         </p>
@@ -158,7 +159,7 @@
                 <div class="footer-logo">SuaWebPage</div>
                 <p>&copy; 2024 SuaWebPage. Sites profissionais para pequenos negócios.</p>
                 <div class="footer-links">
-                    <a href="https://wa.me/5511999999999" target="_blank">WhatsApp</a>
+                    <a data-numero="87988096393" data-mensagem="" class="whatsapp" target="_blank">WhatsApp</a>
                     <a href="mailto:contato@suawebpage.com.br">Email</a>
                 </div>
             </div>

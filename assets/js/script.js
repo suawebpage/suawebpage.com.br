@@ -6,6 +6,21 @@
 
 // Aguarda o DOM estar completamente carregado
 document.addEventListener('DOMContentLoaded', function() {
+
+    const whatsappLinks = document.querySelectorAll('.whatsapp');
+
+    whatsappLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const numero = this.dataset.numero;
+            const mensagem = this.dataset.mensagem;
+
+            const url = criarLinkWhatsApp(numero, mensagem);
+
+            window.open(url);
+        });
+    });
     
     // ========================================
     // SMOOTH SCROLL para links internos
