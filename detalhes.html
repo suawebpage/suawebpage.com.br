@@ -44,7 +44,6 @@
             <a href="index.html" class="sidebar-link">Início</a>
             <a href="modelos.html" class="sidebar-link">Modelos</a>
             <a href="index.html#como-funciona" class="sidebar-link">Como Funciona</a>                
-            </a>
             <a class="whatsapp sidebar-link sidebar-link-whatsapp" data-numero="87988096393" data-mensagem="" target="_blank">💬 WhatsApp</a>
         </div>
     </nav>
@@ -58,11 +57,13 @@
 
             <div class="detalhes-grid">
                 <!-- COLUNA ESQUERDA - IMAGEM -->
-                <div class="detalhes-imagem">
-                    <div class="preview-container">
-                        <img src="https://placehold.co/800x600/1e293b/94a3b8?text=Preview+do+Modelo" class="preview-img" id="modelo-preview" alt="Preview do Modelo">
+                <a target="_blank" id="modelo-link-demo">
+                    <div class="detalhes-imagem">
+                        <div class="preview-container">
+                            <img src="https://placehold.co/800x600/1e293b/94a3b8?text=Preview+do+Modelo" class="preview-img" id="modelo-preview" alt="Preview do Modelo">
+                        </div>
                     </div>
-                </div>
+                </a>
 
                 <!-- COLUNA DIREITA - INFORMAÇÕES -->
                 <div class="detalhes-info">
@@ -110,7 +111,6 @@
 
                     <!-- BOTÃO DE AÇÃO -->
                     <div class="detalhes-cta">
-                        </a>
                         <a class="whatsapp btn-whatsapp-grande" id="btn-whatsapp-modelo" data-numero="87988096393" data-mensagem="Olá! Tenho interesse no modelo Negócios Pro." target="_blank">💬 Quero esse modelo no WhatsApp</a>
                         <p class="detalhes-garantia">
                             ⚡ Resposta rápida garantida
@@ -125,29 +125,8 @@
     <section class="outros-modelos">
         <div class="container">
             <h2>Outros modelos que você pode gostar</h2>
-            <div class="modelos-grid-mini">
-                
-                <div class="modelo-card-mini">
-                    <img src="https://placehold.co/400x300/1e293b/94a3b8?text=Restaurante" alt="Restaurante">
-                    <h4>Restaurante Gourmet</h4>
-                    <span class="preco-mini">R$ 597</span>
-                    <a href="detalhes.html?modelo=restaurante-gourmet" class="btn-mini">Ver</a>
-                </div>
-
-                <div class="modelo-card-mini">
-                    <img src="https://placehold.co/400x300/1e293b/94a3b8?text=Eventos" alt="Eventos">
-                    <h4>Eventos Premium</h4>
-                    <span class="preco-mini">R$ 447</span>
-                    <a href="detalhes.html?modelo=eventos-premium" class="btn-mini">Ver</a>
-                </div>
-
-                <div class="modelo-card-mini">
-                    <img src="https://placehold.co/400x300/1e293b/94a3b8?text=Portfólio" alt="Portfólio">
-                    <h4>Portfólio Criativo</h4>
-                    <span class="preco-mini">R$ 397</span>
-                    <a href="detalhes.html?modelo=portfolio-criativo" class="btn-mini">Ver</a>
-                </div>
-
+            <div class="modelos-grid-mini" id="modelos-recomendados">
+                <!-- Cards gerados dinamicamente pelo JS -->
             </div>
         </div>
     </section>

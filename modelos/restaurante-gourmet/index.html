@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- PERSONALIZE: titulo da aba -->
+  <title>Lumiere — Restaurante Gourmet</title>
+  <!-- PERSONALIZE: fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================
+       VARIAVEIS — personalize aqui
+       ===================================================== */
+    :root {
+      --bg:       #0f0b08;
+      --surface:  #1a1410;
+      --surface2: #231c15;
+      --border:   rgba(210,175,100,0.12);
+      --gold:     #d4a84b;
+      --gold-lt:  #e8c97a;
+      --cream:    #f2ead8;
+      --text:     #e8ddd0;
+      --muted:    #8a7d6d;
+      --display:  'Playfair Display', serif;
+      --body:     'Outfit', sans-serif;
+      --r-sm: 4px; --r-md: 12px; --r-lg: 24px;
+      --maxw: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--body); font-weight: 300; line-height: 1.75; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 90%; max-width: var(--maxw); margin-inline: auto; }
+
+    /* Utilitarios */
+    .label { display: inline-block; font-family: var(--body); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .label::before { content: '- '; opacity: 0.5; }
+    .label::after  { content: ' -'; opacity: 0.5; }
+    .divider { width: 48px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 1rem auto; }
+    .section-title { font-family: var(--display); font-size: clamp(2.2rem,4.5vw,3.8rem); font-weight: 400; line-height: 1.1; }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-sub { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.08em; margin-top: 0.5rem; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 32px; font-family: var(--body); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; border: none; transition: all 0.3s; }
+    .btn-gold { background: var(--gold); color: #0f0b08; }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(212,168,75,0.28); }
+    .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+    .btn-outline:hover { background: rgba(212,168,75,0.08); transform: translateY(-2px); }
+    .btn-whatsapp { display: inline-flex; align-items: center; gap: 10px; background: #25d366; color: #fff; padding: 13px 28px; font-family: var(--body); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.3s; cursor: pointer; border: none; }
+    .btn-whatsapp:hover { background: #1ebe59; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(37,211,102,0.22); }
+
+    /* Navbar */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 24px 0; transition: all 0.4s; }
+    nav.scrolled { background: rgba(15,11,8,0.94); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: var(--display); font-size: 1.7rem; font-weight: 400; font-style: italic; color: var(--gold); letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-reserva { font-size: 0.7rem; padding: 10px 22px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 1px; background: var(--gold); }
+
+    /* Mobile Nav */
+    .mobile-nav { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 200; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-family: var(--display); font-size: 2.2rem; font-style: italic; color: var(--text); transition: color 0.2s; }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 24px; right: 28px; background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+
+    /* Hero */
+    #hero { position: relative; height: 100vh; min-height: 620px; display: flex; align-items: flex-end; overflow: hidden; }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 65% 35%, rgba(180,120,40,0.14) 0%, transparent 55%), radial-gradient(ellipse at 20% 75%, rgba(100,60,20,0.18) 0%, transparent 50%), linear-gradient(170deg, #1e1408 0%, #0f0b08 45%, #160f08 100%);
+      transform: scale(1.04); transition: transform 10s ease;
+    }
+    #hero:hover .hero-bg { transform: scale(1); }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,11,8,0.97) 0%, rgba(15,11,8,0.35) 55%, transparent 100%); }
+    .hero-ring { position: absolute; top: 50%; left: 55%; transform: translate(-50%,-50%); width: 520px; height: 520px; border: 1px solid rgba(212,168,75,0.07); border-radius: 50%; pointer-events: none; }
+    .hero-ring::before { content: ''; position: absolute; inset: 36px; border: 1px solid rgba(212,168,75,0.04); border-radius: 50%; }
+    .hero-content { position: relative; z-index: 2; padding-bottom: 6rem; width: 100%; }
+    .hero-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+    .hero-text { max-width: 640px; }
+    .hero-title { font-family: var(--display); font-size: clamp(3.2rem,7.5vw,6.5rem); font-weight: 400; line-height: 0.96; color: var(--cream); margin-bottom: 1.2rem; }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub { font-size: 0.82rem; letter-spacing: 0.1em; color: var(--muted); max-width: 340px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-side { text-align: right; flex-shrink: 0; }
+    .hero-side p { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    .hero-side strong { display: block; font-family: var(--display); font-size: 1.05rem; font-weight: 400; font-style: italic; color: var(--gold); margin-bottom: 1rem; }
+    .scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 3; }
+    .scroll-hint span { font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+    .scroll-line { width: 1px; height: 38px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollAnim 2s ease-in-out infinite; }
+    @keyframes scrollAnim { 0%,100% { opacity: 0; transform: scaleY(0); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } }
+
+    /* Sobre */
+    #sobre { padding: 8rem 0; }
+    .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .sobre-visual { position: relative; }
+    .sobre-img { aspect-ratio: 4/5; border-radius: var(--r-md); background: linear-gradient(145deg, #2a1c0e 0%, #1a1008 50%, #221508 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem; }
+    .sobre-badge { position: absolute; bottom: -20px; right: -20px; background: var(--gold); color: #0f0b08; padding: 20px 26px; border-radius: var(--r-md); text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .sobre-badge strong { display: block; font-family: var(--display); font-size: 2.8rem; font-weight: 700; line-height: 1; }
+    .sobre-badge span { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+    .sobre-text { padding-left: 1rem; }
+    .sobre-text h2 { font-family: var(--display); font-size: clamp(2rem,4vw,3rem); font-weight: 400; line-height: 1.15; margin-bottom: 1.2rem; }
+    .sobre-text h2 em { color: var(--gold); font-style: italic; }
+    .sobre-text p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.8; }
+    .chef-row { display: flex; align-items: center; gap: 1rem; margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+    .chef-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .chef-name strong { display: block; font-size: 0.9rem; color: var(--text); }
+    .chef-name span { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; }
+
+    /* Cardapio */
+    #cardapio { padding: 8rem 0; background: var(--surface); }
+    .menu-tabs { display: flex; justify-content: center; margin-bottom: 2.5rem; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; width: fit-content; margin-inline: auto; }
+    .menu-tab { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding: 10px 22px; cursor: pointer; transition: all 0.3s; background: transparent; font-family: var(--body); border: none; font-weight: 500; }
+    .menu-tab.active, .menu-tab:hover { background: var(--gold); color: #0f0b08; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .menu-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; transition: transform 0.4s, box-shadow 0.4s; }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .menu-card.hidden { display: none; }
+    .menu-img { height: 190px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+    .menu-body { padding: 1.2rem; }
+    .menu-cat { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .menu-card h3 { font-family: var(--display); font-size: 1.25rem; font-weight: 400; margin-bottom: 6px; }
+    .menu-card p { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.6; }
+    .menu-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); }
+    .menu-price { font-family: var(--display); font-size: 1.4rem; font-style: italic; color: var(--gold); }
+    .menu-tag { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; background: rgba(212,168,75,0.1); color: var(--gold); padding: 4px 10px; border-radius: 999px; }
+
+    /* Galeria */
+    #galeria { padding: 8rem 0; }
+    .galeria-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 240px 240px; gap: 14px; }
+    .galeria-item { border-radius: var(--r-md); overflow: hidden; position: relative; display: flex; align-items: flex-end; padding: 1.2rem; cursor: default; transition: transform 0.4s; }
+    .galeria-item:hover { transform: scale(1.02); }
+    .galeria-item:first-child { grid-row: span 2; }
+    .g1 { background: linear-gradient(145deg, #2a1c0e, #1a1008); }
+    .g2 { background: linear-gradient(145deg, #0e1a15, #0a1410); }
+    .g3 { background: linear-gradient(145deg, #1a1008, #251508); }
+    .g4 { background: linear-gradient(145deg, #100a18, #180e22); }
+    .g5 { background: linear-gradient(145deg, #0a1520, #0e1a2e); }
+    .galeria-emoji { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-60%); font-size: 4rem; opacity: 0.15; pointer-events: none; }
+    .galeria-item:first-child .galeria-emoji { font-size: 7rem; }
+    .galeria-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,11,8,0.92) 0%, transparent 60%); }
+    .galeria-label { position: relative; z-index: 2; }
+    .galeria-label h3 { font-family: var(--display); font-size: 1.1rem; font-weight: 400; margin-bottom: 3px; }
+    .galeria-item:first-child .galeria-label h3 { font-size: 1.6rem; font-style: italic; }
+    .galeria-label p { font-size: 0.75rem; color: var(--muted); }
+
+    /* Horarios */
+    #horarios { padding: 8rem 0; background: var(--surface); }
+    .horarios-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .horarios-text h2 { font-family: var(--display); font-size: clamp(2rem,4vw,3rem); font-weight: 400; margin-bottom: 1rem; }
+    .horarios-text h2 em { color: var(--gold); font-style: italic; }
+    .horarios-text p { color: var(--muted); font-size: 0.88rem; margin-bottom: 2rem; line-height: 1.8; }
+    .schedule { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
+    .sched-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 1.4rem; border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    .sched-item:last-child { border-bottom: none; }
+    .sched-item:hover { background: var(--surface2); }
+    .sched-day { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .sched-time { font-family: var(--display); font-size: 1rem; font-style: italic; }
+    .sched-closed { font-size: 0.82rem; color: var(--muted); font-style: italic; }
+    .sched-note { padding: 14px 1.4rem; font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 8px; background: rgba(212,168,75,0.04); border-top: 1px solid var(--border); }
+
+    /* Localizacao */
+    #localizacao { padding: 8rem 0; }
+    .loc-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 5rem; align-items: start; }
+    .map-wrapper { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); position: relative; }
+    .map-badge { position: absolute; top: 14px; left: 14px; z-index: 2; pointer-events: none; background: rgba(15,11,8,0.88); backdrop-filter: blur(8px); color: var(--gold); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(212,168,75,0.2); }
+    .map-wrapper iframe { display: block; width: 100%; height: 340px; border: none; filter: grayscale(60%) sepia(20%) brightness(0.65); transition: filter 0.4s; }
+    .map-wrapper:hover iframe { filter: grayscale(10%) sepia(10%) brightness(0.8); }
+    .map-footer { background: var(--surface2); padding: 14px 1.2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .map-footer p { font-size: 0.8rem; color: var(--muted); }
+    .map-footer strong { display: block; font-size: 0.88rem; color: var(--text); }
+    .map-link { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(212,168,75,0.3); padding: 6px 14px; border-radius: 999px; transition: background 0.2s; }
+    .map-link:hover { background: rgba(212,168,75,0.08); }
+    .loc-info h2 { font-family: var(--display); font-size: clamp(1.8rem,3vw,2.4rem); font-weight: 400; line-height: 1.2; margin-bottom: 1rem; }
+    .loc-info h2 em { color: var(--gold); font-style: italic; }
+    .loc-info > p { color: var(--muted); font-size: 0.88rem; margin-bottom: 2rem; }
+    .loc-detail { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .loc-icon { width: 36px; height: 36px; background: rgba(212,168,75,0.1); border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+    .loc-detail strong { display: block; font-size: 0.85rem; margin-bottom: 2px; }
+    .loc-detail span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Reserva CTA */
+    #reserva { padding: 8rem 0; text-align: center; position: relative; overflow: hidden; }
+    #reserva::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(212,168,75,0.06) 0%, transparent 70%); pointer-events: none; }
+    .ornament { font-family: var(--display); font-size: 1.8rem; color: var(--gold); opacity: 0.3; letter-spacing: 0.6em; margin-bottom: 1rem; }
+    .reserva-title { font-family: var(--display); font-size: clamp(2.6rem,6vw,4.8rem); font-weight: 400; line-height: 1.05; margin-bottom: 1rem; }
+    .reserva-title em { font-style: italic; color: var(--gold); }
+    .reserva-sub { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.08em; max-width: 440px; margin: 0 auto 2.5rem; }
+    .reserva-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Footer */
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 5rem 0 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+    .footer-brand .logo { display: block; margin-bottom: 1rem; font-size: 1.5rem; }
+    .footer-brand p { font-size: 0.82rem; color: var(--muted); max-width: 240px; line-height: 1.8; }
+    .social-links { display: flex; gap: 10px; margin-top: 1.2rem; }
+    .social-link { width: 34px; height: 34px; border: 1px solid var(--border); border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; transition: border-color 0.2s; color: var(--muted); }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-col h4 { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a, .footer-col ul li span { font-size: 0.84rem; color: var(--muted); transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--text); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--muted); }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsivo */
+    @media (max-width: 960px) {
+      .sobre-grid, .horarios-grid, .loc-grid { grid-template-columns: 1fr; }
+      .sobre-text { padding-left: 0; }
+      .sobre-badge { right: 0; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .galeria-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .galeria-item:first-child { grid-row: span 1; grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-side { display: none; }
+      .nav-links, .nav-reserva { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .galeria-grid { grid-template-columns: 1fr; }
+      .galeria-item:first-child { grid-column: span 1; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-close" onclick="document.getElementById('mobileNav').classList.remove('open')">x</button>
+    <a href="#sobre"       onclick="document.getElementById('mobileNav').classList.remove('open')">Sobre</a>
+    <a href="#cardapio"    onclick="document.getElementById('mobileNav').classList.remove('open')">Cardapio</a>
+    <a href="#galeria"     onclick="document.getElementById('mobileNav').classList.remove('open')">Galeria</a>
+    <a href="#horarios"    onclick="document.getElementById('mobileNav').classList.remove('open')">Horarios</a>
+    <a href="#localizacao" onclick="document.getElementById('mobileNav').classList.remove('open')">Localizacao</a>
+    <a href="#reserva"     onclick="document.getElementById('mobileNav').classList.remove('open')">Reservas</a>
+  </div>
+
+  <!-- NAVBAR — PERSONALIZE: nome e links -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Lumiere</a>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#cardapio">Cardapio</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="#localizacao">Localizacao</a></li>
+      </ul>
+      <a href="#reserva" class="btn btn-outline nav-reserva">Reservar Mesa</a>
+      <button class="hamburger" onclick="document.getElementById('mobileNav').classList.add('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO — PERSONALIZE: titulo, subtitulo -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="label">Alta gastronomia desde 2010</div>
+          <h1 class="hero-title">
+            Uma experiencia<br>
+            <em>inesquecivel</em><br>
+            a mesa.
+          </h1>
+          <p class="hero-sub">Cozinha autoral francesa com ingredientes sazonais e uma adega com mais de 300 rotulos selecionados.</p>
+          <div class="hero-actions">
+            <a href="#reserva" class="btn btn-gold">Reservar uma mesa</a>
+            <a href="#cardapio" class="btn btn-outline">Ver cardapio</a>
+          </div>
+        </div>
+        <!-- PERSONALIZE: dados de destaque -->
+        <div class="hero-side">
+          <p>Avaliacao media</p>
+          <strong>4.9 / 5 estrelas</strong>
+          <p>Premio</p>
+          <strong>Melhor de SP 2024</strong>
+          <p>Anos de historia</p>
+          <strong>14 anos</strong>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- SOBRE — PERSONALIZE: historia e chef -->
+  <section id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-visual reveal">
+          <!-- PERSONALIZE: substitua por <img src="foto-interna.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:12px"> -->
+          <div class="sobre-img">&#x1F377;</div>
+          <div class="sobre-badge">
+            <strong>14</strong>
+            <span>Anos de historia</span>
+          </div>
+        </div>
+        <div class="sobre-text reveal">
+          <div class="label">Nossa historia</div>
+          <h2>Onde cada prato conta uma <em>historia</em></h2>
+          <!-- PERSONALIZE: texto sobre o restaurante -->
+          <p>Fundado em 2010 no coracao de Sao Paulo, o Lumiere nasceu da paixao pela gastronomia francesa e pela busca por ingredientes de origem sustentavel e produtores locais.</p>
+          <p>Nosso ambiente acolhedor e sofisticado convida voce a desacelerar, saborear cada detalhe e criar memorias que durarao para sempre.</p>
+          <!-- PERSONALIZE: nome e formacao do chef -->
+          <div class="chef-row">
+            <div class="chef-avatar">&#x1F468;&#x200D;&#x1F373;</div>
+            <div class="chef-name">
+              <strong>Chef Renaud Beaumont</strong>
+              <span>Executivo — Ecole Ferrandi, Paris</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDAPIO — PERSONALIZE: pratos, descricoes e precos -->
+  <section id="cardapio">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="label">Menu</div>
+        <h2 class="section-title">Nossa <em>carta</em></h2>
+        <div class="divider"></div>
+        <p class="section-sub">Ingredientes sazonais selecionados diariamente</p>
+      </div>
+      <div class="menu-tabs reveal">
+        <button class="menu-tab active" onclick="filterMenu(this,'todas')">Todos</button>
+        <button class="menu-tab" onclick="filterMenu(this,'entrada')">Entradas</button>
+        <button class="menu-tab" onclick="filterMenu(this,'principal')">Principais</button>
+        <button class="menu-tab" onclick="filterMenu(this,'sobremesa')">Sobremesas</button>
+        <button class="menu-tab" onclick="filterMenu(this,'bebida')">Bebidas</button>
+      </div>
+      <!-- PERSONALIZE: adicione ou remova cards do cardapio -->
+      <div class="menu-grid" id="menuGrid">
+        <div class="menu-card reveal" data-cat="entrada">
+          <div class="menu-img" style="background:linear-gradient(135deg,#2a1c0e,#1a1008)">&#x1F957;</div>
+          <div class="menu-body">
+            <div class="menu-cat">Entrada</div>
+            <h3>Foie Gras Poele</h3>
+            <p>Figado gordo de pato selado, compota de figos e brioche artesanal tostado.</p>
+            <div class="menu-foot">
+              <span class="menu-price">R$ 89</span>
+              <span class="menu-tag">Chefs pick</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card reveal" data-cat="entrada">
+          <div class="menu-img" style="background:linear-gradient(135deg,#0f1a1c,#0a1410)">&#x1F9C4;</div>
+          <div class="menu-body">
+            <div class="menu-cat">Entrada</div>
+            <h3>Ostras da Bretanha</h3>
+            <p>Meia duzia de ostras frescas com mignonette de champanhe e limao siciliano.</p>
+            <div class="menu-foot">
+              <span class="menu-price">R$ 74</span>
+              <span class="menu-tag">Sazonal</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card reveal" data-cat="principal">
+          <div class="menu-img" style="background:linear-gradient(135deg,#1a1008,#251808)">&#x1F969;</div>
+          <div class="menu-body">
+            <div class="menu-cat">Prato Principal</div>
+            <h3>Filet en Croute</h3>
+            <p>File mignon em massa folhada, duxelles de cogumelos e molho Perigueux.</p>
+            <div class="menu-foot">
+              <span class="menu-price">R$ 198</span>
+              <span class="menu-tag">Destaque</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card reveal" data-cat="principal">
+          <div class="menu-img" style="background:linear-gradient(135deg,#0a1520,#0e1e2e)">&#x1F41F;</div>
+          <div class="menu-body">
+            <div class="menu-cat">Prato Principal</div>
+            <h3>Saint-Jacques Roties</h3>
+            <p>Vieiras seladas com pure de couve-flor trufada e emulsao de manteiga noisette.</p>
+            <div class="menu-foot">
+              <span class="menu-price">R$ 156</span>
+              <span class="menu-tag">Novo</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card reveal" data-cat="sobremesa">
+          <div class="menu-img" style="background:linear-gradient(135deg,#1a1210,#241816)">&#x1F36E;</div>
+          <div class="menu-body">
+            <div class="menu-cat">Sobremesa</div>
+            <h3>Creme Brulee</h3>
+            <p>Classico creme de baunilha Bourbon com caramelo crocante flamejado a mesa.</p>
+            <div class="menu-foot">
+              <span class="menu-price">R$ 48</span>
+              <span class="menu-tag">Classico</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card reveal" data-cat="bebida">
+          <div class="menu-img" style="background:linear-gradient(135deg,#180a1a,#221025)">&#x1F377;</div>
+          <div class="menu-body">
+            <div class="menu-cat">Bebida</div>
+            <h3>Bordeaux Reserve</h3>
+            <p>Chateau Margaux 2018 — Medoc, Franca. Notas de ameixa, especiarias e cedro.</p>
+            <div class="menu-foot">
+              <span class="menu-price">R$ 420</span>
+              <span class="menu-tag">Sommelier</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA — PERSONALIZE: substitua gradientes por fotos reais com background-image: url() -->
+  <section id="galeria">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="label">Galeria</div>
+        <h2 class="section-title"><em>Destaques</em> da Casa</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="galeria-grid reveal">
+        <div class="galeria-item g1">
+          <div class="galeria-emoji">&#x1F356;</div>
+          <div class="galeria-overlay"></div>
+          <div class="galeria-label"><h3>Menu Degustation</h3><p>7 tempos com harmonizacao — R$ 490 por pessoa</p></div>
+        </div>
+        <div class="galeria-item g2">
+          <div class="galeria-emoji">&#x1F942;</div>
+          <div class="galeria-overlay"></div>
+          <div class="galeria-label"><h3>Happy Hour</h3><p>Qui a Dom — 18h as 20h</p></div>
+        </div>
+        <div class="galeria-item g3">
+          <div class="galeria-emoji">&#x1F382;</div>
+          <div class="galeria-overlay"></div>
+          <div class="galeria-label"><h3>Eventos Privados</h3><p>Salao exclusivo ate 40 pessoas</p></div>
+        </div>
+        <div class="galeria-item g4">
+          <div class="galeria-emoji">&#x1F373;</div>
+          <div class="galeria-overlay"></div>
+          <div class="galeria-label"><h3>Brunch Dominical</h3><p>Todo domingo — 10h as 14h</p></div>
+        </div>
+        <div class="galeria-item g5">
+          <div class="galeria-emoji">&#x1F377;</div>
+          <div class="galeria-overlay"></div>
+          <div class="galeria-label"><h3>Adega Premium</h3><p>Mais de 300 rotulos nacionais e importados</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORARIOS — PERSONALIZE: horarios reais -->
+  <section id="horarios">
+    <div class="container">
+      <div class="horarios-grid">
+        <div class="horarios-text reveal">
+          <div class="label">Funcionamento</div>
+          <h2>Venha nos <em>visitar</em></h2>
+          <p>Reserve com antecedencia para garantir a melhor experiencia. Aceitamos grupos a partir de 4 pessoas. Dress code: smart casual.</p>
+          <a href="#reserva" class="btn btn-gold">Fazer uma reserva</a>
+        </div>
+        <div class="schedule reveal">
+          <div class="sched-item">
+            <span class="sched-day">Segunda-feira</span>
+            <span class="sched-closed">Fechado</span>
+          </div>
+          <div class="sched-item">
+            <span class="sched-day">Terca a Quinta</span>
+            <span class="sched-time">12h - 15h e 19h - 23h</span>
+          </div>
+          <div class="sched-item">
+            <span class="sched-day">Sexta e Sabado</span>
+            <span class="sched-time">12h - 16h e 19h - 00h</span>
+          </div>
+          <div class="sched-item">
+            <span class="sched-day">Domingo</span>
+            <span class="sched-time">10h - 14h e 19h - 22h</span>
+          </div>
+          <div class="sched-note">Reservas com 48h de antecedencia recomendadas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZACAO — PERSONALIZE: endereco e src do iframe
+       Como trocar o mapa:
+       1. Acesse maps.google.com
+       2. Pesquise o endereco real
+       3. Clique em "Compartilhar" > "Incorporar mapa"
+       4. Copie o src do iframe e substitua abaixo -->
+  <section id="localizacao">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="label">Onde estamos</div>
+        <h2 class="section-title">Facil de <em>encontrar</em></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="loc-grid">
+        <div class="map-wrapper reveal">
+          <div class="map-badge">Localizacao</div>
+          <!-- PERSONALIZE: substitua o src pelo iframe do seu endereco real -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0753!2d-46.6563549!3d-23.5617751!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%201500%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localizacao Lumiere Restaurante"
+          ></iframe>
+          <div class="map-footer">
+            <div>
+              <!-- PERSONALIZE: endereco real -->
+              <strong>Lumiere Restaurante</strong>
+              <p>Rua Oscar Freire, 540 — Jardins, Sao Paulo, SP</p>
+            </div>
+            <!-- PERSONALIZE: link do Google Maps real -->
+            <a href="https://maps.google.com/?q=Rua+Oscar+Freire+540+Sao+Paulo" target="_blank" rel="noopener" class="map-link">Abrir no Maps</a>
+          </div>
+        </div>
+        <!-- PERSONALIZE: dados de localizacao reais -->
+        <div class="loc-info reveal">
+          <div class="loc-detail">
+            <div class="loc-icon">&#x1F4CD;</div>
+            <div><strong>Endereco</strong><span>Rua Oscar Freire, 540 — Jardins, Sao Paulo, SP</span></div>
+          </div>
+          <div class="loc-detail">
+            <div class="loc-icon">&#x1F687;</div>
+            <div><strong>Metro mais proximo</strong><span>Estacao Consolacao (Linha 2 Verde) — 8 min a pe</span></div>
+          </div>
+          <div class="loc-detail">
+            <div class="loc-icon">&#x1F550;</div>
+            <div><strong>Horarios</strong><span>Ter a Dom — veja horarios completos acima</span></div>
+          </div>
+          <div class="loc-detail">
+            <div class="loc-icon">&#x1F4DE;</div>
+            <div><strong>Reservas e informacoes</strong><span>(11) 3333-0000 ou pelo WhatsApp</span></div>
+          </div>
+          <div class="loc-detail">
+            <div class="loc-icon">&#x1F4B3;</div>
+            <div><strong>Pagamentos</strong><span>Dinheiro, cartoes de credito e debito, Pix</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA RESERVA — PERSONALIZE: numero WhatsApp -->
+  <section id="reserva">
+    <div class="container">
+      <div class="reveal">
+        <div class="ornament">* * *</div>
+        <h2 class="reserva-title">Reserve sua<br><em>experiencia</em></h2>
+        <p class="reserva-sub">Mesas limitadas. Garanta a sua com antecedencia e viva uma noite inesquecivel.</p>
+        <div class="reserva-actions">
+          <!-- PERSONALIZE: numero WhatsApp real -->
+          <a href="https://wa.me/5511999990000?text=Ola!%20Gostaria%20de%20fazer%20uma%20reserva%20no%20Lumiere." class="btn-whatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.845L0 24l6.341-1.498A11.938 11.938 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.007-1.373l-.36-.213-3.767.89.945-3.668-.234-.374A9.79 9.79 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/>
+            </svg>
+            Reservar pelo WhatsApp
+          </a>
+          <!-- PERSONALIZE: numero de telefone real -->
+          <a href="tel:+551133330000" class="btn btn-outline">Ligar agora</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER — PERSONALIZE: razao social, links, redes sociais -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">Lumiere</a>
+          <p>Alta gastronomia francesa no coracao de Sao Paulo. Uma experiencia unica para os sentidos desde 2010.</p>
+          <div class="social-links">
+            <!-- PERSONALIZE: links reais -->
+            <a href="#" class="social-link" title="Instagram">IG</a>
+            <a href="#" class="social-link" title="Facebook">FB</a>
+            <a href="#" class="social-link" title="TripAdvisor">TA</a>
+            <a href="#" class="social-link" title="YouTube">YT</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navegacao</h4>
+          <ul>
+            <li><a href="#sobre">Sobre nos</a></li>
+            <li><a href="#cardapio">Cardapio</a></li>
+            <li><a href="#galeria">Galeria de fotos</a></li>
+            <li><a href="#horarios">Horarios</a></li>
+            <li><a href="#localizacao">Localizacao</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <!-- PERSONALIZE: dados reais -->
+            <li><span>Rua Oscar Freire, 540</span></li>
+            <li><span>Jardins — Sao Paulo, SP</span></li>
+            <li><span>(11) 3333-0000</span></li>
+            <li><a href="#">contato@lumiere.com.br</a></li>
+            <li><a href="#reserva">Fazer uma reserva</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <!-- PERSONALIZE: razao social e CNPJ -->
+        <span>2025 Lumiere Gastronomia Ltda — CNPJ 00.000.000/0001-00</span>
+        <span>Politica de Privacidade</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    var navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Reveal on scroll
+    var revealEls = document.querySelectorAll('.reveal');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          var siblings = Array.from(e.target.parentElement.querySelectorAll('.reveal'));
+          var idx = siblings.indexOf(e.target);
+          e.target.style.transitionDelay = (idx * 0.09) + 's';
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(function(el) { observer.observe(el); });
+
+    // Filtro do cardapio
+    function filterMenu(btn, cat) {
+      var tabs = document.querySelectorAll('.menu-tab');
+      tabs.forEach(function(t) { t.classList.remove('active'); });
+      btn.classList.add('active');
+      var cards = document.querySelectorAll('.menu-card');
+      cards.forEach(function(card) {
+        if (cat === 'todas' || card.getAttribute('data-cat') === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

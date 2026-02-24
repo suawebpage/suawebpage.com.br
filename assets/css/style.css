@@ -703,7 +703,7 @@ a {
 
 .modelo-imagem {
     width: 100%;
-    height: 240px;
+    aspect-ratio: 2.46 / 1;
     overflow: hidden;
     background-color: var(--bg-secondary);
 }
@@ -814,7 +814,7 @@ a {
     width: 100%;
     height: auto;
     display: block;
-    animation: scrollPreview 4s linear ;
+    animation: scrollPreview 16s linear ;
 }
 
 @keyframes scrollPreview {
