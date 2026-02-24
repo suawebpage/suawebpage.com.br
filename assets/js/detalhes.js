@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Atualiza os elementos da página
     document.getElementById('modelo-nome').textContent = modelo.nome;
     document.getElementById('modelo-descricao').textContent = modelo.descricao;
-    document.getElementById('modelo-preco').textContent = formatarPreco(modelo.preco);
+    document.getElementById('modelo-preco').textContent = 'A partir de R$ 297'; /*formatarPreco(modelo.preco);*/
     document.getElementById('modelo-preview').src = modelo.imagem;
     document.getElementById('modelo-preview').alt = 'Preview ' + modelo.nome;
     document.getElementById('modelo-link-demo').href = modelo.linkDemo;
@@ -246,8 +246,8 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Atualiza link do WhatsApp
     const btnWhatsApp = document.getElementById('btn-whatsapp-modelo');
-    const mensagemWhatsApp = 'Olá! Tenho interesse no modelo *' + modelo.nome + '* (R$ ' + modelo.preco + ').';
-    btnWhatsApp.href = criarLinkWhatsApp('87988096393', mensagemWhatsApp);
+    const mensagemWhatsApp = 'Olá! Tenho interesse no modelo *' + modelo.nome;
+    btnWhatsApp.href = criarLinkWhatsApp('5587988096393', mensagemWhatsApp);
 
     // ========================================
     // RENDERIZA MODELOS RECOMENDADOS
@@ -272,7 +272,7 @@ document.addEventListener('DOMContentLoaded', function() {
             card.innerHTML =
                 '<img src="' + imgSrc + '" alt="' + rec.nome + '">' +
                 '<h4>' + rec.nome + '</h4>' +
-                '<span class="preco-mini">R$ ' + rec.preco + '</span>' +
+                '<span class="preco-mini">A partir de R$ ' + 297 + '</span>' +
                 '<a href="detalhes.html?modelo=' + slug + '" class="btn-mini">Ver</a>';
 
             gridRecomendados.appendChild(card);

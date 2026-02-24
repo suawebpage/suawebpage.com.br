@@ -199,7 +199,7 @@ const modelosDB = {
                 '<h3>' + modelo.nome + '</h3>' +
                 '<p class="modelo-descricao">' + modelo.descricao + '</p>' +
                 '<div class="modelo-preco">' +
-                    '<span class="preco-valor">R$ ' + modelo.preco + '</span>' +
+                    '<span class="preco-valor"> Apartir de R$ ' + 297 + '</span>' +
                 '</div>' +
                 '<a href="detalhes.html?modelo=' + slug + '" class="btn-modelo">Ver Detalhes</a>' +
             '</div>';

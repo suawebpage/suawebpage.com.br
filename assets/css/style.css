@@ -905,6 +905,7 @@ a {
 
 .detalhes-cta {
     margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
 }
 
 .detalhes-garantia {
