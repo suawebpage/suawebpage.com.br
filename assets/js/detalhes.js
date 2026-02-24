@@ -80,12 +80,10 @@ const modelosDB = {
             'Countdown para o dia',
             'Galeria de fotos do evento',
             'Informações sobre local e horário',
-            'Lista de presentes integrada',
             'Confirmação de presença online',
             'Google Maps do local',
         ],
         naoIncluso: [
-            'Fotos profissionais do casal',
             'Gestão de lista de participantes',
             'Envio automático de convites',
             'Suporte durante o evento'
