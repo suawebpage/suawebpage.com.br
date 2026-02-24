@@ -8,6 +8,8 @@ const modelosDB = {
         imgThumbnail: 'assets/img/preview-models/thumbnails/negocios-pro.png',
         incluso: [
             'Design responsivo (funciona em celular, tablet e desktop)',
+            'Hospedagem do site',
+            'Registro de domínio',
             'Página principal completa',
             'Seção sobre a empresa',
             'Galeria de serviços/produtos',
@@ -15,13 +17,8 @@ const modelosDB = {
             'Integração com WhatsApp',
             'Google Maps integrado',
             'Otimização básica para SEO',
-            'Código limpo e documentado',
-            'Instruções de personalização'
         ],
         naoIncluso: [
-            'Hospedagem do site (você escolhe onde hospedar)',
-            'Registro de domínio',
-            'Conteúdo personalizado (textos e imagens)',
             'Sistema de login ou área de membros',
             'E-commerce ou carrinho de compras',
             'Manutenção mensal'
@@ -37,6 +34,8 @@ const modelosDB = {
         imgThumbnail: 'assets/img/preview-models/thumbnails/restaurante-gourmet.png',
         incluso: [
             'Design responsivo e atraente',
+            'Hospedagem do site',
+            'Registro de domínio',
             'Página inicial com galeria de fotos',
             'Cardápio digital completo',
             'Seção "Sobre o Restaurante"',
@@ -45,10 +44,9 @@ const modelosDB = {
             'Google Maps integrado',
             'Galeria de fotos de pratos',
             'Otimização para busca local',
-            'Instruções de atualização do cardápio'
+
         ],
         naoIncluso: [
-            'Hospedagem e domínio',
             'Fotos profissionais dos pratos',
             'Sistema de delivery online',
             'Sistema de reservas automatizado',
@@ -59,28 +57,26 @@ const modelosDB = {
     
     'eventos-premium': {
         nome: 'Eventos Premium',
-        descricao: 'Perfeito para casamentos, festas de 15 anos, formaturas e eventos especiais. Design romântico e elegante que encanta seus convidados.',
+        descricao: 'Perfeito para eventos especiais, congressos, workshps. Design moderno e elegante.',
         linkDemo: 'modelos/eventos-premium',
         preco: 200,
         imagem: 'assets/img/preview-models/full-preview/eventos-premium.png',
         imgThumbnail: 'assets/img/preview-models/thumbnails/eventos-premium.png',
         incluso: [
-            'Design responsivo e romântico',
-            'Countdown para o grande dia',
-            'Galeria de fotos do casal/evento',
+            'Design responsivo',
+            'Hospedagem do site',
+            'Registro de domínio',
+            'Countdown para o dia',
+            'Galeria de fotos do evento',
             'Informações sobre local e horário',
             'Lista de presentes integrada',
             'Confirmação de presença online',
             'Google Maps do local',
-            'Seção "Nossa História"',
-            'Música de fundo (opcional)',
-            'Fácil personalização de cores e fotos'
         ],
         naoIncluso: [
             'Hospedagem e domínio',
             'Fotos profissionais do casal',
-            'Gestão de lista de convidados',
-            'Sistema de pagamento de presentes',
+            'Gestão de lista de participantes',
             'Envio automático de convites',
             'Suporte durante o evento'
         ]
@@ -95,6 +91,8 @@ const modelosDB = {
         imgThumbnail: 'assets/img/preview-models/thumbnails/juridico-essencial.png',
         incluso: [
             'Design profissional e sóbrio',
+            'Hospedagem do site',
+            'Registro de domínio',
             'Página sobre o escritório/advogado',
             'Áreas de atuação detalhadas',
             'Seção de artigos/blog jurídico',
@@ -106,7 +104,6 @@ const modelosDB = {
             'LGPD compliance básico'
         ],
         naoIncluso: [
-            'Hospedagem e domínio',
             'Conteúdo jurídico especializado',
             'Sistema de agendamento de consultas',
             'Área de cliente com login',
@@ -124,6 +121,8 @@ const modelosDB = {
         imgThumbnail: 'assets/img/preview-models/thumbnails/portfolio-criativo.png',
         incluso: [
             'Design minimalista e elegante',
+            'Hospedagem do site',
+            'Registro de domínio',
             'Galeria de projetos em grid',
             'Página sobre você',
             'Seção de habilidades',
@@ -135,7 +134,6 @@ const modelosDB = {
             'Responsivo e rápido'
         ],
         naoIncluso: [
-            'Hospedagem e domínio',
             'Tratamento de imagens',
             'Criação de conteúdo',
             'Sistema de blog',
@@ -152,6 +150,8 @@ const modelosDB = {
         imagem: 'assets/img/preview-models/full-preview/saude-bemestar.png',
         imgThumbnail: 'assets/img/preview-models/thumbnails/saude-bemestar.png',
         incluso: [
+            'Hospedagem do site',
+            'Registro de domínio',
             'Design clean e tranquilizador',
             'Página sobre o profissional/clínica',
             'Serviços oferecidos',
@@ -164,7 +164,6 @@ const modelosDB = {
             'LGPD compliance para dados de saúde'
         ],
         naoIncluso: [
-            'Hospedagem e domínio',
             'Sistema de prontuário eletrônico',
             'Agendamento online automatizado',
             'Telemedicina/consultas online',
