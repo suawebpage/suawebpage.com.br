@@ -85,7 +85,6 @@ const modelosDB = {
             'Google Maps do local',
         ],
         naoIncluso: [
-            'Hospedagem e domínio',
             'Fotos profissionais do casal',
             'Gestão de lista de participantes',
             'Envio automático de convites',
