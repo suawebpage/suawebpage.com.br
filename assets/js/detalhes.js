@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Atualiza os elementos da página
     document.getElementById('modelo-nome').textContent = modelo.nome;
     document.getElementById('modelo-descricao').textContent = modelo.descricao;
-    document.getElementById('modelo-preco').textContent = 'A partir de R$ 297'; /*formatarPreco(modelo.preco);*/
+    document.getElementById('modelo-preco').textContent = 'Faça seu orçamento'; /*formatarPreco(modelo.preco);*/
     document.getElementById('modelo-preview').src = modelo.imagem;
     document.getElementById('modelo-preview').alt = 'Preview ' + modelo.nome;
     document.getElementById('modelo-link-demo').href = modelo.linkDemo;
@@ -262,7 +262,8 @@ document.addEventListener('DOMContentLoaded', function() {
             card.innerHTML =
                 '<img src="' + imgSrc + '" alt="' + rec.nome + '">' +
                 '<h4>' + rec.nome + '</h4>' +
-                '<span class="preco-mini">A partir de R$ ' + 297 + '</span>' +
+                /*'<span class="preco-mini">A partir de R$ ' + 297 + '</span>' +*/
+                '<span class="preco-mini">Faça seu orçamento</span>' +
                 '<a href="detalhes.html?modelo=' + slug + '" class="btn-mini">Ver</a>';
 
             gridRecomendados.appendChild(card);
