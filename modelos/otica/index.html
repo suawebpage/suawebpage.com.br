@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ótica Mirante · Salgueiro (modelo de demonstração)</title>
+<meta name="description" content="Modelo de site para ótica feito pela SuaWebPage. Nome e dados fictícios.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sol:#ffd23f;--preto:#111;--branco:#fff;--azul:#2b59ff;--cinza:#5d5d5d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--branco);color:var(--preto);font:17px/1.6 "Archivo",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{background:#fff;color:#2a2540;font:600 13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center;border-bottom:1px solid #eee}
+.demo a{color:#641af9;font-weight:800;margin-left:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.02em}
+.topo{background:var(--sol)}
+.topo .wrap{display:flex;justify-content:space-between;align-items:center;min-height:70px;gap:16px}
+.logo{font:1.5rem "Archivo Black",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:46px;height:22px}
+.topo nav{display:flex;gap:22px;font-weight:800}
+.topo nav a{text-decoration:none}
+@media(max-width:720px){.topo nav a:not(.falar){display:none}.logo{font-size:1.15rem;white-space:nowrap}.logo svg{width:36px}}
+.falar{background:var(--preto);color:var(--sol);padding:10px 16px;border-radius:8px}
+.hero{background:var(--sol);padding:30px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(3rem,8vw,6.6rem)}
+.hero p{font-size:1.2rem;max-width:26em;margin:18px 0 26px}
+.hero .texto{padding-bottom:64px}
+.hero img{border-radius:24px 24px 0 0;aspect-ratio:4/3.6;object-fit:cover;width:100%}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .texto{padding-bottom:0}}
+.btn{display:inline-block;background:var(--preto);color:var(--branco);text-decoration:none;font-weight:800;padding:15px 24px;border-radius:10px}
+.btn.azul{background:var(--azul)}
+.beneficios{background:var(--preto);color:var(--branco)}
+.beneficios .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:24px 20px}
+.beneficios b{display:block;color:var(--sol);font-size:1.1rem}
+@media(max-width:820px){.beneficios .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+section{padding:88px 0}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.cab h2{font-size:clamp(2.2rem,5vw,3.8rem)}
+.cab p{margin:0;max-width:28em;color:var(--cinza)}
+.cats{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:16px}
+.cat{text-decoration:none;position:relative;border-radius:20px;overflow:hidden;min-height:260px;color:#fff;display:flex;align-items:flex-end}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 60%)}
+.cat div{position:relative;z-index:1;padding:22px}
+.cat h3{font-size:1.7rem}
+.cat p{margin:6px 0 0}
+.cat:first-child{grid-row:span 2;min-height:540px}
+.cat.cor{background:var(--azul);min-height:260px}
+.cat.cor::after{display:none}
+@media(max-width:820px){.cats{grid-template-columns:minmax(0,1fr)}.cat:first-child{grid-row:auto;min-height:340px}}
+.lentes{background:#f4f4f0}
+.tabela{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tabela div{background:#fff;border-radius:18px;padding:24px;border:2px solid var(--preto)}
+.tabela h3{font-size:1.3rem;margin-bottom:8px}
+.tabela p{margin:0 0 12px;color:var(--cinza)}
+.tabela b{font-size:1.05rem}
+@media(max-width:820px){.tabela{grid-template-columns:minmax(0,1fr)}}
+.receita{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.receita img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.receita h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:16px}
+.receita ol{padding-left:22px}
+.receita li{margin-bottom:10px}
+@media(max-width:820px){.receita{grid-template-columns:minmax(0,1fr)}}
+.final{background:var(--sol)}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
+.final h2{font-size:clamp(2.2rem,5.4vw,4rem)}
+.final .end{background:#fff;border-radius:18px;padding:24px;border:2px solid var(--preto)}
+.final .end p{margin:0 0 8px}
+@media(max-width:820px){.final .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--preto);color:#aaa;text-align:center;padding:26px 0;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="demo">Modelo de demonstração da SuaWebPage. Nome, preços e endereço são fictícios. <a href="https://wa.me/5587988096393?text=Oi!%20Vi%20o%20modelo%20da%20%C3%B3tica%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim</a></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="#"><svg viewBox="0 0 46 22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="11" cy="11" r="8"/><circle cx="35" cy="11" r="8"/><path d="M19 10q4-4 8 0"/></svg>Ótica Mirante</a>
+    <nav><a href="#armacoes">Armações</a><a href="#lentes">Lentes</a><a href="#receita">Receita</a><a class="falar" href="#loja">Falar com a loja</a></nav>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="texto">
+      <h1>Óculos que combinam com a sua cara.</h1>
+      <p>Mais de 600 armações na loja do Centro de Salgueiro. Traz a receita, prova à vontade e leva em até 10x sem juros.</p>
+      <a class="btn" href="#loja">Mandar minha receita</a>
+    </div>
+    <img src="img/prateleira.webp" alt="Prateleiras iluminadas cheias de armações de óculos">
+  </div>
+</section>
+
+<div class="beneficios">
+  <div class="wrap">
+    <div><b>Até 10x</b>sem juros no cartão</div>
+    <div><b>Lente pronta</b>em até 7 dias</div>
+    <div><b>Ajuste grátis</b>pra sempre, na hora</div>
+    <div><b>Óculos de sol</b>com proteção UV400</div>
+  </div>
+</div>
+
+<section id="armacoes">
+  <div class="wrap">
+    <div class="cab">
+      <h2>Pra todo rosto e bolso</h2>
+      <p>A gente te ajuda a escolher. Formato do rosto, uso no dia a dia e o quanto você quer gastar.</p>
+    </div>
+    <div class="cats">
+      <a class="cat" href="#loja"><img src="img/provando.webp" alt="Cliente provando armação na loja" loading="lazy"><div><h3>Armações de grau</h3><p>Acetato, metal e titânio. A partir de R$ 129.</p></div></a>
+      <a class="cat" href="#loja"><img src="img/oculos-sol.webp" alt="Parede de óculos de sol" loading="lazy"><div><h3>Óculos de sol</h3><p>Pro sol do Sertão. A partir de R$ 89.</p></div></a>
+      <a class="cat" href="#loja"><img src="img/vintage.webp" alt="Armações clássicas em exposição" loading="lazy"><div><h3>Clássicos e retrô</h3><p>Redondo, gatinho e aviador.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="lentes" id="lentes">
+  <div class="wrap">
+    <div class="cab"><h2>Lentes sem complicação</h2><p>Três opções que resolvem a maioria das receitas. O preço final depende do grau.</p></div>
+    <div class="tabela">
+      <div><h3>Visão simples</h3><p>Pra longe ou pra perto. Com antirreflexo.</p><b>A partir de R$ 149</b></div>
+      <div><h3>Filtro de luz azul</h3><p>Pra quem passa o dia no celular ou no computador.</p><b>A partir de R$ 229</b></div>
+      <div><h3>Multifocal</h3><p>Longe e perto na mesma lente. Com adaptação acompanhada.</p><b>A partir de R$ 590</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="receita">
+  <div class="wrap receita">
+    <img src="img/prateleira.webp" alt="Armações organizadas nas prateleiras da loja" loading="lazy">
+    <div>
+      <h2>Já tem a receita? Manda foto.</h2>
+      <ol>
+        <li>Tira foto da receita do oftalmologista e manda no WhatsApp.</li>
+        <li>A gente responde com as opções de lente e o valor.</li>
+        <li>Você vem escolher a armação ou a gente separa algumas pra você.</li>
+      </ol>
+      <a class="btn azul" href="#loja">Mandar foto da receita</a>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="loja">
+  <div class="wrap">
+    <h2>Passa aqui, prova sem compromisso.</h2>
+    <div class="end">
+      <p><b>Rua Exemplo, 88, Centro</b><br>Salgueiro, PE</p>
+      <p>Segunda a sexta, 8h às 18h<br>Sábado, 8h às 13h</p>
+      <a class="btn" href="#loja">Falar pelo WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>Ótica Mirante · Salgueiro, PE · Modelo de demonstração da SuaWebPage</footer>
+</body>
+</html>

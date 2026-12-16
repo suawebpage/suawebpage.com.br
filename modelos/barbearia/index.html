@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navalha Velha Barbearia · Salgueiro (modelo de demonstração)</title>
+<meta name="description" content="Modelo de site para barbearia feito pela SuaWebPage. Nome e dados fictícios.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--osso:#efe6d8;--sangue:#7a1f1f;--carvao:#161412;--latao:#c9a46a;--cinza:#6f6a63}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--osso);color:var(--carvao);font:17px/1.6 "Barlow",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{background:#fff;color:#2a2540;font:600 13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center}
+.demo a{color:#641af9;font-weight:800;margin-left:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.01em}
+.topo{position:absolute;left:0;right:0;z-index:2;color:var(--osso)}
+.topo .wrap{display:flex;justify-content:space-between;align-items:center;min-height:76px}
+.logo{font-family:"Anton",sans-serif;font-size:1.35rem;text-transform:uppercase;text-decoration:none;letter-spacing:.04em}
+.logo small{display:block;font:600 .7rem "Barlow Condensed",sans-serif;letter-spacing:.3em;color:var(--latao)}
+.topo nav{display:flex;gap:22px;font-weight:700}
+.topo nav a{text-decoration:none}
+@media(max-width:720px){.topo nav a:not(.agendar){display:none}}
+.agendar{background:var(--sangue);padding:10px 16px;border-radius:4px}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:var(--osso);background:#000}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .wrap{position:relative;padding-bottom:64px;width:100%}
+.hero h1{font-size:clamp(3.6rem,13vw,10rem)}
+.hero h1 span{color:var(--latao)}
+.hero p{font-size:1.25rem;max-width:30em;margin:18px 0 28px}
+.btn{display:inline-block;background:var(--sangue);color:var(--osso);font-weight:700;text-decoration:none;padding:15px 26px;border-radius:4px;font-size:1.05rem}
+.btn.claro{background:var(--osso);color:var(--carvao)}
+.faixa{background:var(--sangue);color:var(--osso);font:600 1.05rem "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 0;overflow:hidden;white-space:nowrap}
+.faixa span{display:inline-block;animation:corre 28s linear infinite}
+@keyframes corre{to{transform:translateX(-50%)}}
+section{padding:88px 0}
+.tabela{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start}
+.tabela h2{font-size:clamp(2.6rem,6vw,4.6rem)}
+.tabela .nota{color:var(--cinza);margin-top:14px}
+.precos{list-style:none;margin:0;padding:0}
+.precos li{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:2px dashed #cdbfa9}
+.precos b{font-size:1.2rem}
+.precos small{display:block;color:var(--cinza);font-size:.95rem}
+.precos i{flex:1;border-bottom:2px dotted #b9ab95;transform:translateY(-6px)}
+.precos em{font:normal 1.6rem "Anton",sans-serif;color:var(--sangue)}
+@media(max-width:820px){.tabela{grid-template-columns:minmax(0,1fr);gap:28px}}
+.escuro{background:var(--carvao);color:var(--osso)}
+.fotos{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:260px 260px;gap:10px;margin-top:36px}
+.fotos img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.fotos img:first-child{grid-row:span 2}
+@media(max-width:720px){.fotos{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}.fotos img:first-child{grid-column:span 2;grid-row:auto}}
+.escuro h2{font-size:clamp(2.4rem,6vw,4.2rem)}
+.escuro h2 span{color:var(--latao)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.tres h3{font:600 1.3rem "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--latao);margin:0 0 6px}
+.tres p{margin:0;color:#d7cfc2}
+@media(max-width:820px){.tres{grid-template-columns:minmax(0,1fr)}}
+.horario{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.horario table{width:100%;border-collapse:collapse;font-size:1.05rem}
+.horario td{padding:12px 0;border-bottom:1px solid #d8ccb9}
+.horario td:last-child{text-align:right;font-weight:700}
+.horario h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:18px}
+@media(max-width:820px){.horario{grid-template-columns:minmax(0,1fr)}}
+.endereco{background:#fff;border-radius:6px;padding:26px;border-left:8px solid var(--sangue)}
+.endereco p{margin:0 0 10px}
+.final{background:var(--sangue);color:var(--osso);text-align:center}
+.final h2{font-size:clamp(2.6rem,8vw,6rem)}
+.final p{font-size:1.2rem;margin:16px 0 28px}
+footer{background:var(--carvao);color:#a89f92;padding:28px 0;font-size:.92rem;text-align:center}
+@media(prefers-reduced-motion:reduce){.faixa span{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Modelo de demonstração da SuaWebPage. Nome, preços e endereço são fictícios. <a href="https://wa.me/5587988096393?text=Oi!%20Vi%20o%20modelo%20da%20barbearia%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim</a></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="#">Navalha Velha<small>Barbearia · desde 2014</small></a>
+    <nav><a href="#precos">Preços</a><a href="#casa">A casa</a><a href="#horario">Horário</a><a class="agendar" href="#agendar">Agendar</a></nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <img src="img/hero.webp" alt="Salão da barbearia com cadeiras de couro e parede de tijolo">
+  <div class="wrap">
+    <h1>Corte bom<br>não tem <span>pressa.</span></h1>
+    <p>Barbearia de bairro no Centro de Salgueiro. Cadeira marcada pelo WhatsApp, café passado na hora e conversa sem fim.</p>
+    <a class="btn" href="#agendar">Marcar meu horário</a>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true"><span>Corte na tesoura · Degradê · Barba na toalha quente · Pezinho · Sobrancelha · Corte infantil · Corte na tesoura · Degradê · Barba na toalha quente · Pezinho · Sobrancelha · Corte infantil ·&nbsp;</span></div>
+
+<section id="precos">
+  <div class="wrap tabela">
+    <div>
+      <h2>Tabela da casa</h2>
+      <p class="nota">Preço na parede, sem surpresa no fim. Pix, cartão ou dinheiro.</p>
+      <p class="nota">Toda quarta, corte infantil pela metade do preço até as 14h.</p>
+    </div>
+    <ul class="precos">
+      <li><div><b>Corte</b><small>Máquina, tesoura ou os dois</small></div><i></i><em>R$ 35</em></li>
+      <li><div><b>Barba</b><small>Toalha quente e navalha</small></div><i></i><em>R$ 25</em></li>
+      <li><div><b>Corte + barba</b><small>O combo de sábado</small></div><i></i><em>R$ 55</em></li>
+      <li><div><b>Degradê navalhado</b><small>Acabamento na navalha</small></div><i></i><em>R$ 40</em></li>
+      <li><div><b>Pezinho e sobrancelha</b><small>Entre um corte e outro</small></div><i></i><em>R$ 15</em></li>
+      <li><div><b>Corte infantil</b><small>Até 12 anos</small></div><i></i><em>R$ 25</em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="escuro" id="casa">
+  <div class="wrap">
+    <h2>Três cadeiras,<br><span>nenhuma fila.</span></h2>
+    <div class="fotos">
+      <img src="img/tesoura.webp" alt="Barbeiro aparando o cabelo com tesoura e pente" loading="lazy">
+      <img src="img/cadeira.webp" alt="Cliente na cadeira recebendo barba" loading="lazy">
+      <img src="img/ferramentas.webp" alt="Máquinas, tesoura e pente sobre a bancada" loading="lazy">
+      <img src="img/secador.webp" alt="Barbeiro finalizando o corte com secador" loading="lazy">
+    </div>
+    <div class="tres">
+      <div><h3>Hora marcada</h3><p>Você escolhe o horário pelo WhatsApp e chega na hora. Se atrasar, a gente segura 10 minutos.</p></div>
+      <div><h3>Mão de quem sabe</h3><p>Seu Toinho corta desde os 15 anos. O filho dele, Ítalo, cuida dos degradês.</p></div>
+      <div><h3>Casa de bairro</h3><p>Futebol na TV, café de graça e cadeira pra quem está esperando o pai.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="horario">
+  <div class="wrap horario">
+    <div>
+      <h2>Quando abre</h2>
+      <table>
+        <tr><td>Segunda</td><td>Fechado</td></tr>
+        <tr><td>Terça a sexta</td><td>8h às 19h</td></tr>
+        <tr><td>Sábado</td><td>7h às 17h</td></tr>
+        <tr><td>Domingo</td><td>Fechado</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Onde fica</h2>
+      <div class="endereco">
+        <p><b>Rua Exemplo, 120, Centro</b><br>Salgueiro, Pernambuco</p>
+        <p>Em frente à praça, do lado da farmácia.</p>
+        <a class="btn" href="https://www.google.com/maps/search/Salgueiro+PE" target="_blank" rel="noopener">Abrir no mapa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="agendar">
+  <div class="wrap">
+    <h2>Bora cortar?</h2>
+    <p>Manda o dia e o horário que a gente confirma em minutos.</p>
+    <a class="btn claro" href="#agendar">Agendar pelo WhatsApp</a>
+  </div>
+</section>
+
+<footer>Navalha Velha Barbearia · Salgueiro, PE · Modelo de demonstração da SuaWebPage</footer>
+</body>
+</html>

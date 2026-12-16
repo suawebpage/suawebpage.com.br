@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Lívia Andrade · Dentista em Salgueiro (modelo de demonstração)</title>
+<meta name="description" content="Modelo de site para consultório odontológico feito pela SuaWebPage. Nome e dados fictícios.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#fbfaf7;--menta:#dcefe8;--petroleo:#0f4f4b;--tinta:#1b2523;--coral:#e8775f;--cinza:#5f6b68}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.65 "Manrope",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{background:#fff;color:#2a2540;font:600 13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center;border-bottom:1px solid #eee}
+.demo a{color:#641af9;font-weight:800;margin-left:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+.topo .wrap{display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:16px}
+.logo{text-decoration:none;line-height:1.15}
+.logo b{font:400 1.4rem "DM Serif Display",serif;display:block;color:var(--petroleo)}
+.logo small{color:var(--cinza);font-size:.8rem}
+.topo nav{display:flex;gap:24px;font-weight:600;font-size:.97rem}
+.topo nav a{text-decoration:none}
+@media(max-width:760px){.topo nav a:not(.marcar){display:none}}
+.marcar{background:var(--petroleo);color:#fff;padding:10px 18px;border-radius:10px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding:30px 0 84px}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);color:var(--petroleo)}
+.hero h1 em{color:var(--coral)}
+.hero p{font-size:1.18rem;color:#3d4a47;max-width:30em;margin:20px 0 28px}
+.hero .foto{position:relative}
+.hero .foto img{border-radius:28px;aspect-ratio:4/4.4;object-fit:cover;width:100%}
+.cartao{position:absolute;left:-28px;bottom:28px;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 18px 40px -16px rgba(15,79,75,.35);max-width:250px;font-size:.95rem}
+.cartao b{display:block;color:var(--petroleo)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.cartao{left:12px}}
+.btn{display:inline-block;background:var(--petroleo);color:#fff;text-decoration:none;font-weight:800;padding:15px 24px;border-radius:12px}
+.btn.leve{background:var(--menta);color:var(--petroleo);margin-left:8px}
+section{padding:90px 0}
+.menta{background:var(--menta)}
+.titulo{max-width:34em;margin-bottom:40px}
+.titulo h2{font-size:clamp(2.1rem,4.4vw,3.2rem);color:var(--petroleo);margin-bottom:12px}
+.titulo p{color:#3d4a47;margin:0;font-size:1.08rem}
+.trat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.trat div{background:#fff;border-radius:18px;padding:26px}
+.trat h3{font-size:1.45rem;color:var(--petroleo);margin-bottom:8px}
+.trat p{margin:0;color:#46524f}
+.trat span{display:inline-block;margin-top:12px;font-weight:700;font-size:.9rem;color:var(--coral)}
+@media(max-width:860px){.trat{grid-template-columns:minmax(0,1fr)}}
+.primeira{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.primeira img{border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.passos{list-style:none;margin:0;padding:0}
+.passos li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid #e3e7e5}
+.passos li span{width:48px;height:48px;border-radius:50%;background:var(--menta);color:var(--petroleo);display:grid;place-items:center;font:400 1.3rem "DM Serif Display",serif}
+.passos b{display:block}
+.passos p{margin:0;color:#4d5956}
+@media(max-width:860px){.primeira{grid-template-columns:minmax(0,1fr)}}
+.sobre{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.sobre img{border-radius:24px;aspect-ratio:1;object-fit:cover;width:100%}
+.sobre h2{font-size:clamp(2rem,4vw,3rem);color:var(--petroleo);margin-bottom:16px}
+.sobre p{color:#3d4a47}
+.sobre ul{padding-left:18px;color:#3d4a47}
+@media(max-width:860px){.sobre{grid-template-columns:minmax(0,1fr)}}
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid #d4dcd9;padding:6px 0}
+.faq summary{cursor:pointer;font-weight:800;padding:14px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";display:inline-block;width:26px;color:var(--coral);font-weight:800}
+.faq details[open] summary::before{content:"–"}
+.faq p{margin:0 0 14px 26px;color:#46524f}
+.final{background:var(--petroleo);color:#fff}
+.final .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.final h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.final p{margin:10px 0 0;color:#cfe5df}
+.final .btn{background:#fff;color:var(--petroleo)}
+footer{padding:28px 0;text-align:center;color:var(--cinza);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="demo">Modelo de demonstração da SuaWebPage. Profissional, registro e endereço são fictícios. <a href="https://wa.me/5587988096393?text=Oi!%20Vi%20o%20modelo%20do%20consult%C3%B3rio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim</a></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="#"><b>Dra. Lívia Andrade</b><small>Odontologia · CRO-PE 00000 (fictício)</small></a>
+    <nav><a href="#tratamentos">Tratamentos</a><a href="#primeira">Primeira consulta</a><a href="#sobre">Sobre</a><a class="marcar" href="#marcar">Marcar avaliação</a></nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div>
+    <h1>Dentista sem pressa e <em>sem susto</em>.</h1>
+    <p>Consultório em Salgueiro para quem tem medo de dentista, para quem quer um sorriso mais bonito e para quem só precisa de uma limpeza bem feita.</p>
+    <a class="btn" href="#marcar">Marcar avaliação</a><a class="btn leve" href="#tratamentos">Ver tratamentos</a>
+  </div>
+  <div class="foto">
+    <img src="img/conversa.webp" alt="Dentista conversando com paciente na cadeira do consultório">
+    <div class="cartao"><b>Primeira avaliação</b>Uma hora de conversa e exame, com orçamento por escrito.</div>
+  </div>
+</div>
+
+<section class="menta" id="tratamentos">
+  <div class="wrap">
+    <div class="titulo">
+      <h2>O que eu faço no consultório</h2>
+      <p>Tudo explicado antes de começar, com o valor na mão. Parcelo no cartão em até 10 vezes.</p>
+    </div>
+    <div class="trat">
+      <div><h3>Limpeza e prevenção</h3><p>Raspagem, polimento e flúor. O básico que evita quase todo o resto.</p><span>A cada 6 meses</span></div>
+      <div><h3>Restauração</h3><p>Troca de restauração escura por resina da cor do dente, sem perceber a diferença.</p><span>Na mesma consulta</span></div>
+      <div><h3>Clareamento</h3><p>Caseiro com moldeira ou no consultório. Indico o que funciona pro seu dente.</p><span>Resultado em 3 semanas</span></div>
+      <div><h3>Canal</h3><p>Com anestesia bem feita e calma. A maioria dos pacientes diz que doeu menos que esperava.</p><span>1 a 2 sessões</span></div>
+      <div><h3>Prótese e lentes</h3><p>Para recuperar o dente que falta ou mudar o formato do sorriso.</p><span>Com planejamento digital</span></div>
+      <div><h3>Odontopediatria</h3><p>Primeira consulta das crianças com brincadeira e sem pressa.</p><span>A partir de 1 ano</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="primeira">
+  <div class="wrap primeira">
+    <img src="img/consultorio.webp" alt="Consultório odontológico claro e organizado" loading="lazy">
+    <div>
+      <div class="titulo" style="margin-bottom:20px"><h2>Como é a primeira consulta</h2></div>
+      <ol class="passos">
+        <li><span>1</span><div><b>Conversa</b><p>Você conta o que incomoda e o que espera. Sem cadeira ainda.</p></div></li>
+        <li><span>2</span><div><b>Exame</b><p>Olho dente por dente e, se precisar, peço radiografia.</p></div></li>
+        <li><span>3</span><div><b>Plano por escrito</b><p>Você sai com o tratamento, as etapas e o valor de cada uma.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="menta" id="sobre">
+  <div class="wrap sobre">
+    <img src="img/sorriso.webp" alt="Mulher sorrindo" loading="lazy">
+    <div>
+      <h2>Sou a Lívia, nascida e criada em Salgueiro</h2>
+      <p>Me formei em Odontologia em 2015 e voltei pra cidade para atender perto da família. Gosto de explicar cada passo e de ver paciente com medo saindo tranquilo.</p>
+      <ul>
+        <li>Especialização em dentística</li>
+        <li>Atendimento particular, com recibo para reembolso</li>
+        <li>Consultório com acessibilidade no térreo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="titulo"><h2>Perguntas que eu mais escuto</h2></div>
+    <div class="faq">
+      <details><summary>Vai doer?</summary><p>Uso anestésico tópico antes da agulha e espero o tempo certo do efeito. Se você sentir qualquer coisa, a gente para.</p></details>
+      <details><summary>Atende plano odontológico?</summary><p>O atendimento é particular. Dou recibo e relatório para você pedir reembolso ao seu plano.</p></details>
+      <details><summary>Quanto custa a avaliação?</summary><p>A primeira avaliação tem valor fixo, que é abatido se você fizer o tratamento comigo.</p></details>
+      <details><summary>Atende emergência?</summary><p>Dor de dente forte tem encaixe no mesmo dia. Manda mensagem que eu respondo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="marcar">
+  <div class="wrap">
+    <div><h2>Vamos marcar sua avaliação?</h2><p>Rua Exemplo, 300, sala 2, Centro, Salgueiro · Segunda a sexta, 8h às 18h</p></div>
+    <a class="btn" href="#marcar">Marcar pelo WhatsApp</a>
+  </div>
+</section>
+
+<footer>Dra. Lívia Andrade · Odontologia · Salgueiro, PE · Modelo de demonstração da SuaWebPage</footer>
+</body>
+</html>

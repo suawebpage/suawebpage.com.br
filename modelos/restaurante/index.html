@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brasa de Mainha · Carne de sol e churrasco (modelo de demonstração)</title>
+<meta name="description" content="Modelo de site para restaurante feito pela SuaWebPage. Nome e dados fictícios.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--palha:#f6ecdc;--brasa:#d9542b;--fumo:#221a16;--feijao:#5a3a28;--verde:#3c6b3f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--palha);color:var(--fumo);font:17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{background:#fff;color:#2a2540;font:600 13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center}
+.demo a{color:#641af9;font-weight:800;margin-left:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:800;line-height:1.02;margin:0}
+.topo .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:16px}
+.logo{font:800 1.45rem "Fraunces",serif;text-decoration:none;color:var(--brasa)}
+.logo span{color:var(--fumo);font-weight:600;font-style:italic}
+.topo nav{display:flex;gap:22px;font-weight:600}
+.topo nav a{text-decoration:none}
+@media(max-width:720px){.topo nav a:not(.pedir){display:none}}
+.pedir{background:var(--fumo);color:var(--palha);padding:10px 18px;border-radius:999px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:24px 0 72px}
+.hero h1{font-size:clamp(2.8rem,6.5vw,5.4rem)}
+.hero h1 em{color:var(--brasa)}
+.hero p{font-size:1.2rem;max-width:28em;margin:20px 0 28px;color:#4a3d34}
+.hero .foto{position:relative}
+.hero .foto img{border-radius:220px 220px 16px 16px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.selo{position:absolute;left:-18px;bottom:36px;background:var(--brasa);color:#fff;border-radius:50%;width:132px;height:132px;display:grid;place-items:center;text-align:center;font:800 1rem/1.15 "Fraunces",serif;transform:rotate(-10deg);padding:14px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.selo{left:10px;width:110px;height:110px;font-size:.9rem}}
+.btn{display:inline-block;background:var(--brasa);color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:999px}
+.btn.linha{background:none;border:2px solid var(--fumo);color:var(--fumo);margin-left:8px}
+.avisos{background:var(--fumo);color:var(--palha)}
+.avisos .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:26px 20px}
+.avisos b{display:block;color:#f4b48f;font-family:"Fraunces",serif;font-size:1.15rem}
+@media(max-width:720px){.avisos .wrap{grid-template-columns:minmax(0,1fr)}}
+section{padding:88px 0}
+.cardapio-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.cardapio-top h2{font-size:clamp(2.4rem,5vw,3.8rem)}
+.cardapio-top p{margin:0;max-width:26em;color:#5c4d42}
+.grupos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px}
+.grupo h3{font-size:1.5rem;color:var(--brasa);border-bottom:3px solid var(--fumo);padding-bottom:8px;margin-bottom:6px}
+.prato{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #e4d3bb}
+.prato b{display:block}
+.prato small{color:#6b5a4d;font-size:.94rem}
+.prato span{font:700 1.1rem "Fraunces",serif;white-space:nowrap}
+.tag{display:inline-block;background:var(--verde);color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+@media(max-width:820px){.grupos{grid-template-columns:minmax(0,1fr)}}
+.galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.galeria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+@media(max-width:720px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}.galeria img:last-child{grid-column:span 2;aspect-ratio:2/1}}
+.historia{background:var(--feijao);color:var(--palha)}
+.historia .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.historia h2{font-size:clamp(2.2rem,4.6vw,3.4rem)}
+.historia p{font-size:1.12rem;color:#efdcc6}
+.historia blockquote{margin:24px 0 0;font:italic 600 1.35rem/1.4 "Fraunces",serif;color:#f4b48f}
+@media(max-width:820px){.historia .wrap{grid-template-columns:minmax(0,1fr)}}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.info div{background:#fff;border-radius:16px;padding:26px}
+.info h3{font-size:1.35rem;margin-bottom:10px}
+.info p{margin:0 0 6px}
+@media(max-width:820px){.info{grid-template-columns:minmax(0,1fr)}}
+.final{background:var(--brasa);color:#fff;text-align:center}
+.final h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+.final p{font-size:1.2rem;margin:14px 0 26px}
+.final .btn{background:var(--fumo)}
+footer{background:var(--fumo);color:#b9a998;text-align:center;padding:26px 0;font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="demo">Modelo de demonstração da SuaWebPage. Nome, cardápio, preços e endereço são fictícios. <a href="https://wa.me/5587988096393?text=Oi!%20Vi%20o%20modelo%20do%20restaurante%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim</a></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="#">Brasa <span>de Mainha</span></a>
+    <nav><a href="#cardapio">Cardápio</a><a href="#casa">A casa</a><a href="#onde">Onde fica</a><a class="pedir" href="#pedir">Pedir agora</a></nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div>
+    <h1>Carne de sol do jeito que <em>mainha</em> fazia.</h1>
+    <p>Almoço sertanejo no Centro de Salgueiro. Carne de sol na brasa, baião de dois cremoso e macaxeira que desmancha. Come aqui ou pede pelo WhatsApp.</p>
+    <a class="btn" href="#cardapio">Ver o cardápio</a><a class="btn linha" href="#pedir">Pedir delivery</a>
+  </div>
+  <div class="foto">
+    <img src="img/hero.webp" alt="Pedaço de carne sendo virado na brasa">
+    <div class="selo">Domingo tem buchada</div>
+  </div>
+</div>
+
+<div class="avisos">
+  <div class="wrap">
+    <div><b>Almoço todo dia</b>11h às 15h, de terça a domingo</div>
+    <div><b>Delivery na cidade</b>Taxa de R$ 5 no Centro</div>
+    <div><b>Marmita do dia</b>R$ 22 com suco</div>
+  </div>
+</div>
+
+<section id="cardapio">
+  <div class="wrap">
+    <div class="cardapio-top">
+      <h2>O que sai da cozinha</h2>
+      <p>Pratos servem bem duas pessoas. Pergunte pelo prato do dia, ele muda conforme a feira de sábado.</p>
+    </div>
+    <div class="grupos">
+      <div class="grupo">
+        <h3>Da brasa</h3>
+        <div class="prato"><div><b>Carne de sol com macaxeira <span class="tag">Da casa</span></b><small>Com manteiga da terra, vinagrete e farofa</small></div><span>R$ 68</span></div>
+        <div class="prato"><div><b>Picanha na chapa</b><small>Arroz, feijão verde e batata frita</small></div><span>R$ 89</span></div>
+        <div class="prato"><div><b>Bode assado</b><small>Com pirão e arroz de leite</small></div><span>R$ 75</span></div>
+        <div class="prato"><div><b>Queijo coalho na brasa</b><small>Com mel de engenho</small></div><span>R$ 24</span></div>
+      </div>
+      <div class="grupo">
+        <h3>Da panela</h3>
+        <div class="prato"><div><b>Baião de dois</b><small>Queijo coalho, nata e bacon</small></div><span>R$ 38</span></div>
+        <div class="prato"><div><b>Paçoca de pilão</b><small>Carne de sol pilada com farinha e cebola</small></div><span>R$ 42</span></div>
+        <div class="prato"><div><b>Feijão verde com nata</b><small>Porção</small></div><span>R$ 26</span></div>
+        <div class="prato"><div><b>Buchada <span class="tag">Domingo</span></b><small>Só aos domingos, enquanto durar</small></div><span>R$ 45</span></div>
+      </div>
+      <div class="grupo">
+        <h3>Pra beber</h3>
+        <div class="prato"><div><b>Suco de cajá, umbu ou acerola</b><small>Jarra de 1 litro</small></div><span>R$ 14</span></div>
+        <div class="prato"><div><b>Refrigerante lata</b></div><span>R$ 6</span></div>
+      </div>
+      <div class="grupo">
+        <h3>Pra fechar</h3>
+        <div class="prato"><div><b>Cartola</b><small>Banana, queijo coalho, açúcar e canela</small></div><span>R$ 16</span></div>
+        <div class="prato"><div><b>Doce de leite com queijo</b></div><span>R$ 12</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap galeria">
+    <img src="img/mesa.webp" alt="Espetinhos, linguiça e molhos servidos na mesa" loading="lazy">
+    <img src="img/fatiado.webp" alt="Carne fatiada sobre tábua de madeira" loading="lazy">
+    <img src="img/travessa.webp" alt="Travessa com carnes, batata e bebidas" loading="lazy">
+  </div>
+</section>
+
+<section class="historia" id="casa">
+  <div class="wrap">
+    <h2>Cozinha de família desde 2009</h2>
+    <div>
+      <p>Dona Socorro começou vendendo marmita na porta de casa. A carne de sol ficou famosa na rua, depois no bairro, e hoje a casa tem 14 mesas e fila no domingo.</p>
+      <p>A carne é salgada aqui mesmo, no quintal, e a manteiga da terra vem de um sítio em Serrita.</p>
+      <blockquote>"Comida boa é a que faz a pessoa lembrar de casa."</blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="onde">
+  <div class="wrap info">
+    <div><h3>Onde fica</h3><p>Rua Exemplo, 45, Centro</p><p>Salgueiro, PE</p><p><a href="https://www.google.com/maps/search/Salgueiro+PE" target="_blank" rel="noopener">Abrir no mapa</a></p></div>
+    <div><h3>Horário</h3><p>Terça a domingo: 11h às 15h</p><p>Sexta e sábado à noite: 18h às 22h</p><p>Segunda: fechado</p></div>
+    <div><h3>Pagamento</h3><p>Pix, cartão e dinheiro</p><p>Reserva para grupo acima de 10 pessoas pelo WhatsApp</p></div>
+  </div>
+</section>
+
+<section class="final" id="pedir">
+  <div class="wrap">
+    <h2>Bateu a fome?</h2>
+    <p>Manda o pedido pelo WhatsApp. Em 40 minutos chega quentinho.</p>
+    <a class="btn" href="#pedir">Pedir pelo WhatsApp</a>
+  </div>
+</section>
+
+<footer>Brasa de Mainha · Salgueiro, PE · Modelo de demonstração da SuaWebPage</footer>
+</body>
+</html>
