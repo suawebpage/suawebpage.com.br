@@ -162,7 +162,7 @@
         <p class="aviso">A ótica do exemplo é fictícia.</p>
       </div>
       <div class="filme3d">
-        <a href="modelos/otica-3d/index.html" aria-label="Abrir o exemplo em 3D da ótica"><video poster="assets/img/inicio/sites-3d.webp" width="1120" height="700" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/img/inicio/sites-3d.mp4" type="video/mp4"></video></a>
+        <a href="modelos/otica-3d/index.html" aria-label="Abrir o exemplo em 3D da ótica"><video data-poster="assets/img/inicio/sites-3d.webp" width="1120" height="700" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/img/inicio/sites-3d-celular.mp4" type="video/mp4" media="(max-width: 900px)"><source src="assets/img/inicio/sites-3d.mp4" type="video/mp4"></video></a>
         <button type="button" aria-label="Pausar o vídeo" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
       </div>
     </div>
@@ -252,23 +252,33 @@
 <a class="zap-fixo" href="https://wa.me/5587988096393?text=Oi%2C%20Emanoel%21%20Quero%20ver%20a%20pr%C3%A9via%20do%20meu%20neg%C3%B3cio.%20O%20nome%20%C3%A9%3A%20" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.93 9.93 0 1 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.1.8.83-3-.2-.3a8.22 8.22 0 1 1 6.97 3.83Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.55 11 11 0 0 0 4.2 3.7c1.56.68 2.17.73 2.95.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
 
 <script>
-// Vídeo dos sites 3D: só baixa e toca quando aparece na tela
+// Vídeo dos sites 3D. Não disputa a conexão com o resto da página:
+// a capa só baixa perto da seção e o vídeo só depois que a página terminou de carregar.
+// Em internet lenta ou com economia de dados, fica a capa e o vídeo só baixa se a pessoa tocar em play.
 (function(){
   var v=document.querySelector('.filme3d video'),b=document.querySelector('.filme3d button');
-  if(!('IntersectionObserver' in window))return;
-  var parado=matchMedia('(prefers-reduced-motion: reduce)').matches,visivel=false;
-  function tocar(){var p=v.play();if(p)p.catch(function(){})}
+  function capa(){if(!v.poster)v.poster=v.dataset.poster}
+  function tocar(){capa();var p=v.play();if(p)p.catch(function(){})}
   function rotulo(){
     b.setAttribute('aria-label',v.paused?'Tocar o vídeo':'Pausar o vídeo');
     b.querySelector('path').setAttribute('d',v.paused?'M8 5v14l11-7z':'M7 5h4v14H7zM13 5h4v14h-4z');
   }
+  var rede=navigator.connection||{};
+  var parado=matchMedia('(prefers-reduced-motion: reduce)').matches||rede.saveData||/2g|3g/.test(rede.effectiveType||'');
   b.hidden=false;rotulo();
   v.addEventListener('play',rotulo);v.addEventListener('pause',rotulo);
   b.addEventListener('click',function(){parado=!v.paused;if(parado)v.pause();else tocar()});
-  new IntersectionObserver(function(e){
-    visivel=e[e.length-1].isIntersecting;
-    if(!visivel)v.pause();else if(!parado)tocar();
-  },{threshold:.25}).observe(v);
+  if(!('IntersectionObserver' in window)){capa();return}
+  var perto=new IntersectionObserver(function(e){
+    if(e[e.length-1].isIntersecting){capa();perto.disconnect()}
+  },{rootMargin:'300px'});
+  perto.observe(v);
+  function observar(){
+    new IntersectionObserver(function(e){
+      if(!e[e.length-1].isIntersecting)v.pause();else if(!parado)tocar();
+    },{threshold:.25}).observe(v);
+  }
+  if(document.readyState==='complete')observar();else addEventListener('load',observar);
 })();
 </script>
 
