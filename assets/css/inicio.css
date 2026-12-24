@@ -126,6 +126,21 @@ section{padding:84px 0}
 .todos{margin-top:26px}
 @media(max-width:760px){.modelos-grid{grid-template-columns:minmax(0,1fr)}}
 
+/* Sites 3D */
+.tresd{background:var(--noite);color:var(--cal)}
+.tresd .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.tresd p{color:#ddd6ff;font-size:1.1rem}
+.tresd .preco3d{color:#fff;font-weight:700;margin:0}
+.preco3d small{display:block;font-weight:400;font-size:.95rem;color:#cfc6f5}
+.tresd .aviso{font-size:.88rem;color:#a99fd0;margin:0}
+.filme3d{position:relative}
+.filme3d a{display:block;border-radius:18px;overflow:hidden;background:#ffb400}
+.filme3d video{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.filme3d button{position:absolute;left:10px;bottom:10px;width:44px;height:44px;padding:11px;border:0;border-radius:50%;background:var(--noite);color:#fff;cursor:pointer}
+.filme3d button svg{display:block;width:22px;height:22px}
+.filme3d button:focus-visible{outline:3px solid var(--lilas);outline-offset:3px}
+@media(max-width:900px){.tresd .wrap{grid-template-columns:minmax(0,1fr);gap:32px}.filme3d{order:-1}}
+
 /* Preços */
 .precos{background:var(--cal2)}
 .planos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px;align-items:stretch}

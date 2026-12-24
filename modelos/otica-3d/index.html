@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aro 52, ótica em 3D (modelo de demonstração)</title><meta name="claude:search" content="Página de demonstração de uma ótica fictícia. Um óculos de acetato em 3D se monta, gira e se desmonta peça por peça conforme a rolagem, com capítulos sobre lente, dobradiça e haste. Fundo amarelo forte e títulos largos."><meta name="description" content="Demonstração: um óculos de acetato desmontado peça por peça enquanto você rola a página.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--sol:#ffb400;--sol2:#f39a00;--tinta:#1a0f02;--creme:#fff4dc;--brasa:#ff4a1c;--flood:0}
+*{box-sizing:border-box;margin:0}html{background:#080503;color:var(--creme);font:400 16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:clip}a{color:inherit}
+#filme{height:1400vh;position:relative}
+.cena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#080503}
+.cena::before{content:"";position:absolute;inset:0;opacity:var(--flood);background:radial-gradient(90% 90% at 50% 46%,var(--sol) 40%,var(--sol2) 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+header{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,3vw,44px);font-weight:700}
+header b{font-stretch:125%;font-weight:900;font-size:19px;letter-spacing:-.02em}header a{text-underline-offset:5px}.claro header{color:var(--tinta)}
+[data-beat]{position:absolute;opacity:var(--o,0);visibility:hidden;--y:calc((1 - var(--o,0))*18px);transform:translateY(var(--y));z-index:3}[data-beat].on{visibility:visible}
+#titulo{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-stretch:125%;font-weight:900;font-size:clamp(46px,11.2vw,190px);line-height:.9;letter-spacing:-.045em;color:var(--sol);z-index:2;pointer-events:none}
+#titulo span{display:block;white-space:nowrap}#titulo i{font-style:normal}
+.foco #titulo{filter:blur(26px);opacity:.5}.foco.pronto #titulo{filter:none;opacity:1;transition:filter 1.9s cubic-bezier(.2,.7,.1,1) .25s,opacity 1.2s .25s}
+#dica{position:absolute;bottom:30px;left:0;right:0;text-align:center;color:#d9b98a}
+.manifesto{inset:0;display:grid;place-content:center;padding:24px}
+.manifesto p{max-width:19ch;font-size:clamp(30px,4.6vw,74px);line-height:1.04;font-weight:750;font-stretch:112%;letter-spacing:-.03em;text-wrap:balance}
+.claro .manifesto p{background:rgba(26,15,2,.86);padding:.5em .6em}
+.placa{background:rgba(30,15,2,.93);color:var(--creme);padding:22px 24px;width:min(340px,28vw)}
+.placa h3{color:var(--sol);font-stretch:118%;font-weight:850;font-size:20px;line-height:1.1;letter-spacing:-.01em;margin-bottom:8px}.placa p+h3{margin-top:18px}
+.placa p{font-size:15.5px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;font-size:15.5px}dt{color:#e3b56a}dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+.nome{left:clamp(20px,5.5vw,96px);top:15%;color:var(--tinta)}.nome h2,.cap h2{font-stretch:125%;font-weight:900;letter-spacing:-.04em;line-height:.92;font-size:clamp(38px,5vw,84px)}
+.nome p{margin-top:12px;max-width:27ch;font-size:18px;font-weight:550}
+.ficha{right:clamp(20px,5.5vw,96px);bottom:9%}
+.cap{color:var(--tinta);left:clamp(20px,5.5vw,96px);top:14%}
+.p-dir{right:clamp(20px,5.5vw,96px);top:50%;transform:translateY(calc(-50% + var(--y)))}.p-esq{left:clamp(20px,5.5vw,96px);top:54%;transform:translateY(calc(-50% + var(--y)))}
+.bt{left:0;right:0;bottom:28px;text-align:center;pointer-events:none}
+button,.cta{pointer-events:auto;font:750 17px/1 Archivo;font-stretch:112%;background:var(--tinta);color:var(--sol);border:0;padding:17px 26px;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,color .2s}
+button:hover,.cta:hover{background:#fff4dc;color:var(--tinta)}:focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
+#regua{position:absolute;z-index:4;left:0;top:16%;bottom:16%;width:14px;opacity:var(--flood);background:repeating-linear-gradient(var(--tinta) 0 1.5px,transparent 1.5px 12px)}
+#regua i{position:absolute;inset:0;border-top:4px solid var(--tinta);width:26px}
+.fim{inset:auto 0 9%;text-align:center;color:var(--tinta);padding:0 20px}.fim h2{font-stretch:125%;font-weight:900;font-size:clamp(38px,7vw,118px);letter-spacing:-.045em;line-height:.9;margin-bottom:26px}
+footer{background:var(--tinta);padding:clamp(56px,9vw,130px) clamp(20px,5.5vw,96px);display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+footer p.g{font-size:clamp(26px,3vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.02em;max-width:17ch}footer h3{color:var(--sol);font-size:17px;margin-bottom:8px}footer small{grid-column:1/-1;font-size:14px;color:#c9a874}
+.sem3d header{color:var(--tinta)}.sem3d #filme{height:auto}.sem3d .cena{position:static;height:auto;background:var(--sol);padding:90px 20px 40px}.sem3d .cena [data-beat],.sem3d #titulo{position:static;opacity:1;visibility:visible;transform:none;margin:0 auto 28px;width:auto;max-width:640px;color:var(--tinta)}.sem3d .placa{color:var(--creme)!important}.sem3d .bt,.sem3d #dica,.sem3d #regua,.sem3d canvas{display:none}
+@media(max-width:760px),(max-aspect-ratio:8/10){.placa{width:auto;padding:16px 18px}.placa p,dl{font-size:15px}
+ #regua{display:none}.cap{top:84px}.nome{top:84px;right:20px}.nome p{font-size:16px}
+ .p-dir,.p-esq,.ficha{left:20px;right:20px;top:auto;bottom:92px;transform:translateY(var(--y))}.bt{bottom:24px}footer{grid-template-columns:1fr}}
+/* barra da SuaWebPage: fica fixa para dar para voltar a qualquer momento */
+:root{--barra:52px}
+.cena{touch-action:pan-y}
+.demo{position:sticky;top:0;z-index:10;height:var(--barra);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 16px;background:#fff;color:#2a2540;font:600 14px/1.3 system-ui,sans-serif}
+.demo a{color:#641af9;font-weight:800;white-space:nowrap}.demo .voltar{background:#641af9;color:#fff;padding:9px 14px;border-radius:999px;text-decoration:none}
+.cena{top:var(--barra);height:calc(100vh - var(--barra));height:calc(100svh - var(--barra))}
+@media(max-width:760px){.demo span{display:none}}
+</style></head><body>
+<div class="demo"><a class="voltar" href="../../index.html#sites-3d">← Voltar para a SuaWebPage</a><span>Modelo de demonstração. A ótica é fictícia.</span><a href="https://wa.me/5587988096393?text=Oi%2C%20Emanoel%21%20Vi%20o%20exemplo%20em%203D%20e%20quero%20conversar%20sobre%20um%20site%20assim." target="_blank" rel="noopener">Quero um assim</a></div>
+<main><section id="filme"><div class="cena">
+<header><b>Aro 52</b><a href="#contato">Marcar visita</a></header>
+<h1 id="titulo" aria-label="Olhe de novo"></h1><p id="dica" data-beat="-1,.6">Role para montar</p>
+<canvas id="palco" aria-hidden="true"></canvas>
+<div class="manifesto" data-beat="3.1,5"><p>Você põe no rosto todo dia e nunca viu por dentro.</p></div>
+<div class="nome" data-beat="5.5,7"><h2>Aro 52</h2><p>Acetato tartaruga, feito para rosto médio. Arraste para girar.</p></div>
+<div class="placa ficha" data-beat="5.8,7"><dl><dt>Largura da lente</dt><dd>52 mm</dd><dt>Ponte</dt><dd>18 mm</dd><dt>Haste</dt><dd>145 mm</dd><dt>Peças</dt><dd>29</dd></dl></div>
+<div class="bt" data-beat="5.8,7"><button id="abrir">Desmontar</button></div>
+<div class="cap" data-beat="7,8.6"><h2>A lente</h2></div>
+<div class="placa p-dir" data-beat="7.2,8.6"><h3>Antirreflexo</h3><p>Tira o brilho da tela e do farol à noite.</p><h3>Lente</h3><p>Leva o seu grau. É a única peça feita sob medida.</p><h3>Filtro solar</h3><p>Fica do lado de dentro, perto do olho.</p></div>
+<div class="bt" data-beat="7.2,8.6"><button class="desmontar">Desmontar</button></div>
+<div class="cap" data-beat="8.7,10.2"><h2>A dobradiça</h2></div>
+<div class="placa p-esq" data-beat="8.9,10.2"><h3>Três cilindros</h3><p>Encaixam um no outro e dividem a força de abrir e fechar.</p><h3>Um parafuso</h3><p>Quando a haste fica frouxa, é ele. O ajuste leva dois minutos no balcão.</p></div>
+<div class="bt" data-beat="8.9,10.2"><button class="desmontar">Desmontar</button></div>
+<div class="cap" data-beat="10.3,11.8"><h2>A haste</h2></div>
+<div class="placa p-dir" data-beat="10.5,11.8"><h3>Alma de metal</h3><p>Corre por dentro do acetato. É ela que segura a curva atrás da orelha.</p><h3>Duas lâminas</h3><p>Tartaruga por fora, mel por dentro.</p></div>
+<div class="bt" data-beat="10.5,11.8"><button class="desmontar">Desmontar</button></div>
+<div class="fim" data-beat="12.3,99"><h2>Agora prove.</h2><a class="cta" href="#contato">Marcar visita</a></div>
+<div id="regua" aria-hidden="true"><i></i></div>
+</div></section></main>
+<footer id="contato"><p class="g">Venha provar com calma. A gente ajusta na hora.</p><div><h3>Horário</h3><p>Segunda a sexta, 8h às 18h<br>Sábado, 8h às 13h</p></div><div><h3>Contato</h3><p>WhatsApp e endereço do cliente entram aqui.</p></div><small>Ótica fictícia, criada como demonstração.</small></footer>
+<script>document.getElementById('titulo').innerHTML=['Olhe','de novo.'].map(l=>'<span>'+[...l].map(c=>'<i>'+c+'</i>').join('')+'</span>').join('')</script>
+<script type="module" src="app.js"></script></body></html>
